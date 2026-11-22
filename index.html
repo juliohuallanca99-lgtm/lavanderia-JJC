@@ -36,6 +36,18 @@
   .sub{color:var(--texto); max-width:62ch}
   .pista{color:var(--texto); font-size:14px; margin:6px 0 0; line-height:1.4}
 
+  .acceso-portada{background:#fff; border:1px solid #E4E7F0; border-radius:18px;
+    padding:30px 28px; max-width:440px; margin:0 auto;
+    box-shadow:0 14px 40px rgba(20,36,80,.10)}
+  .acceso-portada h2{margin:0; font-size:23px; color:var(--tinta)}
+  .acceso-portada > p{margin:6px 0 22px; color:var(--texto); font-size:15px}
+  .acceso-pie{margin:16px 0 0; font-size:13.5px; color:var(--texto); line-height:1.5}
+  .acceso-otro{display:block; margin-top:20px; padding-top:18px;
+    border-top:1px solid #EDEFF5; font-size:13.5px; color:var(--trama);
+    text-decoration:none; font-weight:600}
+  .acceso-otro:hover{text-decoration:underline}
+  @media (max-width:520px){ .acceso-portada{padding:24px 20px; border-radius:14px} }
+
   .servicios{list-style:none; padding:0; margin:26px 0 0;
     display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   .sv{width:100%; background:#fff; border:2px solid #E4E7F0; border-radius:16px;
@@ -514,6 +526,33 @@ function motivoAlta(msg){
   return ['No se pudo crear tu acceso.', m];
 }
 
+async function intentarAcceso(d, c, btn, err){
+  if (!/^\d{7,12}$/.test(d)) return err('Escribe tu número de documento.', d);
+  if (!c) return err('Escribe tu contraseña.', d);
+
+  const rotulo = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Ingresando…';
+  const correo = d + '@lavanderia.jjc';
+
+  const { error } = await sb.auth.signInWithPassword({ email: correo, password: c });
+  if (!error) return;
+
+  // Puede ser alguien del padrón que todavía no tiene cuenta.
+  // Solo se crea si la contraseña es su propio documento; la base
+  // rechaza el alta si el documento no está en el padrón activo.
+  if (c !== d) { btn.disabled = false; btn.textContent = rotulo;
+                 return err('Documento o contraseña incorrectos.', d); }
+
+  btn.textContent = 'Creando tu acceso…';
+  const { error: e2 } = await sb.auth.signUp({ email: correo, password: c });
+  if (e2) { btn.disabled = false; btn.textContent = rotulo;
+            const [m, det] = motivoAlta(e2.message); return err(m, d, det); }
+
+  const { error: e3 } = await sb.auth.signInWithPassword({ email: correo, password: c });
+  if (e3) { btn.disabled = false; btn.textContent = rotulo;
+            const [m, det] = motivoAlta(e3.message); return err(m, d, det); }
+}
+
 function vistaAcceso(aviso, dni='', detalle=''){
   dniPrefill = '';
   app.innerHTML = `
@@ -544,30 +583,9 @@ function vistaAcceso(aviso, dni='', detalle=''){
   const cdni = document.getElementById('tdni');
   cdni.addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g,''));
 
-  const go = async () => {
-    const d = cdni.value.trim();
-    const c = document.getElementById('tclave').value;
-    if (!/^\d{7,12}$/.test(d)) return vistaAcceso('Escribe tu número de documento.', d);
-    if (!c) return vistaAcceso('Escribe tu contraseña.', d);
-    const btn = document.getElementById('tentrar');
-    btn.disabled = true; btn.textContent = 'Ingresando…';
-    const correo = d + '@lavanderia.jjc';
-
-    const { error } = await sb.auth.signInWithPassword({ email: correo, password: c });
-    if (!error) return;
-
-    // Puede ser alguien del padrón que todavía no tiene cuenta.
-    // Solo se crea si la contraseña es su propio documento; la base
-    // rechaza el alta si el documento no está en el padrón activo.
-    if (c !== d) return vistaAcceso('Documento o contraseña incorrectos.', d);
-
-    btn.textContent = 'Creando tu acceso…';
-    const { error: e2 } = await sb.auth.signUp({ email: correo, password: c });
-    if (e2) { const [m, det] = motivoAlta(e2.message); return vistaAcceso(m, d, det); }
-
-    const { error: e3 } = await sb.auth.signInWithPassword({ email: correo, password: c });
-    if (e3) { const [m, det] = motivoAlta(e3.message); return vistaAcceso(m, d, det); }
-  };
+  const go = () => intentarAcceso(cdni.value.trim(),
+    document.getElementById('tclave').value,
+    document.getElementById('tentrar'), vistaAcceso);
   document.getElementById('tentrar').addEventListener('click', go);
   document.getElementById('tclave').addEventListener('keydown', e => e.key === 'Enter' && go());
   cdni.addEventListener('keydown', e => e.key === 'Enter' && document.getElementById('tclave').focus());
@@ -775,8 +793,40 @@ function vistaPortal(){
           <button class="btn2" id="salirPortada">Salir</button>
         </div>`}
 
+      ${quien === 'visita' && sesion ? `
+        <div class="acceso-portada">
+          <h2>Tu cuenta aún no está habilitada</h2>
+          <p>Entraste correctamente, pero tu cuenta todavía no tiene un perfil asignado,
+          así que no puede mostrarte nada.</p>
+          <p class="acceso-pie">Avisa a Administración de obra indicando tu documento.
+          Se resuelve en un minuto desde el panel.</p>
+          <button class="btn2" id="salirPortada" style="width:100%;margin-top:18px">Cerrar sesión</button>
+        </div>` : ''}
+
+      ${quien === 'visita' && !sesion ? `
+        <div class="acceso-portada">
+          <h2>Ingresa con tu documento</h2>
+          <p>Tus boletas son privadas: solo tú puedes verlas.</p>
+          <div>
+            <label for="pdni">DNI o carné de extranjería</label>
+            <input id="pdni" class="mono" inputmode="numeric" maxlength="12"
+                   autocomplete="username" enterkeyhint="next">
+          </div>
+          <div style="margin-top:14px">
+            <label for="pclave">Contraseña</label>
+            <input id="pclave" type="password" autocomplete="current-password"
+                   enterkeyhint="go">
+          </div>
+          <div id="avisoPortada"></div>
+          <button class="btn" id="pentrar" style="width:100%;margin-top:18px">Entrar</button>
+          <p class="acceso-pie">La primera vez, tu contraseña es tu mismo número de documento.
+            Si no puedes entrar, avisa a Administración de obra.</p>
+          <a class="acceso-otro" href="#/panel">¿Recepción, lavandería o administración?
+            Ingresa con tu correo</a>
+        </div>` : ''}
+
       <div class="tarjetas">
-        ${quien === 'gestion' ? '' : `
+        ${quien === 'visita' || quien === 'gestion' ? '' : `
         <a class="tj" href="#/servicio" style="--img:url('entregar.jpg')">
           <div class="icon-circle">${icoBolso}</div>
           <h2>Entregar mi ropa</h2>
@@ -789,7 +839,7 @@ function vistaPortal(){
           <p>Revisa el estado de tus prendas y conoce en qué etapa se encuentran.</p>
           <span class="cta verde">Consultar estado</span>
         </a>`}
-        ${quien === 'trabajador' ? '' : `
+        ${quien !== 'gestion' ? '' : `
         <a class="tj" href="#/panel" style="--img:url('gestion.jpg')">
           <div class="icon-circle">${icoUser}</div>
           <h2>Gestión de lavandería</h2>
@@ -798,11 +848,8 @@ function vistaPortal(){
         </a>`}
       </div>
 
-      ${quien === 'visita' ? `
-        <p class="sub" style="text-align:center;margin:22px auto 0;max-width:62ch;font-size:14px">
-          Tus boletas son privadas. Para entregar o consultar tu ropa debes ingresar con tu
-          documento; la primera vez, la contraseña es tu mismo número.</p>` : ''}
 
+      ${quien === 'visita' ? '' : `
       <section class="seguimiento">
         <div class="seguimiento-head">
           <div>
@@ -827,8 +874,28 @@ function vistaPortal(){
               <span class="paso-desc">${desc}</span>
             </div>`).join('')}
         </div>
-      </section>
+      </section>`}
     </div>`;
+
+  const bDni = document.getElementById('pdni');
+  if (bDni) {
+    bDni.addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g,''));
+    const aviso = document.getElementById('avisoPortada');
+    const btn = document.getElementById('pentrar');
+    const fallo = (m, d, det) => {
+      aviso.innerHTML = `<p class="aviso" role="alert">${esc(m)}</p>${det
+        ? `<p style="font-size:12.5px;color:#6B7180;margin:8px 0 0;word-break:break-word">
+             Detalle técnico: ${esc(det)}</p>` : ''}`;
+    };
+    const entrar = () => { aviso.innerHTML = ''; intentarAcceso(bDni.value.trim(),
+      document.getElementById('pclave').value, btn, fallo); };
+    btn.addEventListener('click', entrar);
+    document.getElementById('pclave').addEventListener('keydown',
+      e => e.key === 'Enter' && entrar());
+    bDni.addEventListener('keydown',
+      e => e.key === 'Enter' && document.getElementById('pclave').focus());
+    if (dniPrefill) { bDni.value = dniPrefill; dniPrefill = ''; }
+  }
 
   document.getElementById('salirPortada')?.addEventListener('click', async () => {
     await sb.auth.signOut();
