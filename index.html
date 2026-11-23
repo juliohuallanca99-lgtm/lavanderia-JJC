@@ -435,6 +435,14 @@ const textoEstado = e => e === 'anulada' ? 'Anulada' : (PASOS[indicePaso(e)]?.co
 
 const app = document.getElementById('app');
 const corr = n => String(n).padStart(5,'0');
+
+// Lo que ve la gente: serie del proyecto + correlativo propio.
+// Si la boleta es anterior a las series, cae al número interno.
+const numBoleta = b => !b ? ''
+  : b.serie && b.correlativo ? b.serie + '-' + String(b.correlativo).padStart(6,'0')
+  : b.numero != null ? corr(b.numero) : '';
+// Para nombres de archivo, sin el guion ni caracteres raros
+const numArchivo = b => numBoleta(b).replace(/-/g, '_');
 const fecha = iso => { if(!iso) return ''; const [a,m,d] = iso.slice(0,10).split('-'); return `${d}/${m}/${a}`; };
 const sello = iso => iso ? new Date(iso).toLocaleString('es-PE') : '';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1385,6 +1393,7 @@ async function guardar(){
   if (!form.nombres.trim()) return vistaFormulario('Escribe tus nombres y apellidos.');
   if (!form.dni) return vistaFormulario('No se pudo leer tu documento. Vuelve a ingresar.');
   if (!form.hospedaje.trim()) return vistaFormulario('Selecciona tu hospedaje.');
+  if (!form.servicio) { ir('/servicio'); return vistaServicio(); }
   if (totalPrendas() === 0) return vistaFormulario('Ingresa la cantidad de al menos una prenda.');
   for (const e of extras) {
     const c = parseInt(e.cantidad,10) || 0;
@@ -1452,7 +1461,7 @@ function hojaHTML(b, det){
   return `
     <article class="marco hoja" style="background:#fff">
       <div class="hoja-cab">
-        <p class="numero mono">Nº ${corr(b.numero)}</p>
+        <p class="numero mono">Nº ${numBoleta(b)}</p>
         ${anu ? `<span class="sello-anulada">ANULADA</span>` : `<h2>BOLETA DE LAVANDERÍA</h2>`}
       </div>
       <dl class="datos">
@@ -1502,7 +1511,7 @@ async function descargarPDF(b, det){
   const caja = document.getElementById('tramoya');
   caja.innerHTML = hojaHTML(b, det);
   await html2pdf().set({
-    margin: 8, filename: `Boleta_${corr(b.numero)}_${b.dni}.pdf`,
+    margin: 8, filename: `Boleta_${numArchivo(b)}_${b.dni}.pdf`,
     image: { type:'jpeg', quality:0.96 },
     html2canvas: { scale:2, useCORS:true },
     jsPDF: { unit:'mm', format:'a4', orientation:'portrait' },
@@ -1551,7 +1560,7 @@ function vistaEmitida(){
                 lav_empresa:form.lav_empresa, lav_ruc:form.lav_ruc,
                 dni:form.dni, nombres:form.nombres, cargo:form.cargo,
                 frente:form.frente, celular:form.celular, empresa:form.empresa,
-                verificado:form.verificado };
+                verificado:form.verificado, servicio:form.servicio };
     resetForm(); Object.assign(form, g);
     emitida = null; vistaFormulario(); window.scrollTo({top:0});
   });
@@ -1594,7 +1603,7 @@ function tarjetaTrabajador(b){
   ];
   return `<li><div class="marco">
     <div class="lin1">
-      <p class="numero mono" style="font-size:19px;margin:0">Nº ${corr(b.numero)}</p>
+      <p class="numero mono" style="font-size:19px;margin:0">Nº ${numBoleta(b)}</p>
       <span class="estado ${claseEstado(b.estado)}">${textoEstado(b.estado)}</span>
     </div>
     <p style="color:var(--texto);font-size:15px;margin:6px 0 0">${fecha(b.fecha)} · ${esc(b.hospedaje)}${
@@ -1747,7 +1756,7 @@ async function vistaPanel(){
   c.outerHTML = `<ul class="lista">${boletas.map(b => `
     <li><button class="tarjeta" data-id="${b.id}">
       <div class="lin1">
-        <span class="numero mono" style="font-size:19px">Nº ${corr(b.numero)}</span>
+        <span class="numero mono" style="font-size:19px">Nº ${numBoleta(b)}</span>
         <span class="estado ${claseEstado(b.estado)}">${textoEstado(b.estado)}</span>
       </div>
       <p style="font-weight:600;margin:8px 0 0">${esc(b.nombres)}</p>
@@ -1784,7 +1793,7 @@ async function exportarExcel(lista){
       const det = (todos || []).filter(i => i.boleta_id === b.id);
       const contado = det.reduce((s,i) => s + (i.cantidad_confirmada ?? 0), 0);
       return {
-        'Nº boleta': corr(b.numero),
+        'Nº boleta': numBoleta(b),
         'Fecha': fecha(b.fecha),
         'Estado': b.estado === 'anulada' ? 'Anulada' : PASOS[indicePaso(b.estado)]?.largo || b.estado,
         'Trabajador': b.nombres,
@@ -1827,7 +1836,7 @@ async function exportarExcel(lista){
     const prendas = (todos || []).map(i => {
       const b = porBoleta[i.boleta_id] || {};
       return {
-        'Nº boleta': corr(b.numero),
+        'Nº boleta': numBoleta(b),
         'Fecha': fecha(b.fecha),
         'Trabajador': b.nombres,
         'DNI': b.dni,
@@ -1910,7 +1919,7 @@ async function descargarZIP(lista){
   for (const b of lista) {
     n++;
     if (btn) btn.textContent = `Generando ${n} de ${lista.length}…`;
-    zip.file(`Boleta_${corr(b.numero)}_${b.dni}.pdf`,
+    zip.file(`Boleta_${numArchivo(b)}_${b.dni}.pdf`,
              await blobPDF(b, (todos || []).filter(i => i.boleta_id === b.id)));
   }
   if (btn) btn.textContent = 'Comprimiendo…';
@@ -1947,7 +1956,7 @@ async function vistaDetalle(aviso){
     <button class="volver" id="atras" style="background:none;border:none;color:var(--trama);padding:0">← Volver a la lista</button>
     <div class="marco" style="margin-top:16px">
       <div class="hoja-cab">
-        <p class="numero mono">Nº ${corr(b.numero)}</p>
+        <p class="numero mono">Nº ${numBoleta(b)}</p>
         <span class="estado ${claseEstado(b.estado)}">${textoEstado(b.estado)}</span>
       </div>
       <p style="font-size:18px;font-weight:700;margin:14px 0 0">${esc(b.nombres)}</p>
@@ -2198,7 +2207,7 @@ async function cambiarHotel(){
 }
 
 async function anular(){
-  const motivo = prompt(`Anular la boleta Nº ${corr(abierta.numero)} de ${abierta.nombres}.\n\nEl número queda visible con el sello ANULADA. Escribe el motivo:`);
+  const motivo = prompt(`Anular la boleta Nº ${numBoleta(abierta)} de ${abierta.nombres}.\n\nEl número queda visible con el sello ANULADA. Escribe el motivo:`);
   if (motivo === null) return;
   if (!motivo.trim()) return vistaDetalle('Indica el motivo de la anulación.');
   return aplicar({
