@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hospedajes CC0174 · JJC</title>
+<style>
+:root{
+  --papel:#f3f1ec; --hoja:#ffffff; --tinta:#1b2733; --suave:#5d6b78; --linea:#dcd8cf;
+  --acento:#0e5a47; --acento2:#e3efe9; --libre:#1f8a5b; --ocupado:#1b2733;
+  --reserva:#b7791f; --reserva2:#fbf0dc; --fuera:#8a8f96; --fuera2:#eceef0; --alerta:#b42318; --alerta2:#fdecea;
+  --naranja:#e8892b; --azul:#2f6fd6; --verde:#2e9e55; --morado:#7b4fc4;
+  --radio:10px; --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acento)}
+.mono{font-family:var(--mono)}
+.oculto{display:none!important}
+
+/* Barra superior */
+header.barra{position:sticky;top:0;z-index:20;background:var(--tinta);color:#fff;
+  display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.marca{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.marca b{font-size:16px;letter-spacing:.02em}
+.marca span{font-size:11px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:14px;opacity:.8}
+nav.menu a.activo{background:rgba(255,255,255,.14);opacity:1}
+.quien{font-size:12px;opacity:.75;text-align:right}
+.volver-lav{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;opacity:.9}
+.salir{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--suave);margin:0 0 16px;font-size:14px}
+
+/* Controles */
+label{display:block;font-size:12px;font-weight:600;color:var(--suave);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acento);outline-offset:-1px;border-color:var(--acento)}
+input[readonly]{background:#f6f5f2;color:var(--suave)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{background:var(--acento);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.btn.peligro{background:#fff;color:var(--alerta);border:1px solid #efc2bd}
+.btn.chico{padding:6px 10px;font-size:13px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.aviso{background:var(--alerta2);color:var(--alerta);border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.ok{background:var(--acento2);color:var(--acento)}
+.tarjeta{background:var(--hoja);border:1px solid var(--linea);border-radius:var(--radio);padding:18px}
+
+/* Login */
+.login{max-width:380px;margin:8vh auto 0}
+.login .tarjeta{padding:26px}
+.login h1{margin-bottom:2px}
+.login form > div{margin-top:14px}
+
+/* Pestañas de hotel */
+.hoteles{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -4px 14px;scrollbar-width:thin}
+.hoteles button{flex:0 0 auto;border:1px solid var(--linea);background:#fff;border-radius:999px;
+  padding:7px 14px;cursor:pointer;font-size:13px;white-space:nowrap}
+.hoteles button small{font-family:var(--mono);color:var(--suave);margin-left:6px}
+.hoteles button.activo{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.hoteles button.activo small{color:#cfd6dc}
+
+/* Indicadores */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:10px 14px}
+.kpi b{display:block;font-family:var(--mono);font-size:24px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.kpi.libre b{color:var(--libre)} .kpi.reserva b{color:var(--reserva)} .kpi.fuera b{color:var(--fuera)}
+.barra-uso{height:6px;border-radius:3px;background:var(--linea);overflow:hidden;margin-top:6px}
+.barra-uso i{display:block;height:100%;background:var(--acento)}
+
+.herramientas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.herramientas input[type=search]{flex:1 1 240px;width:auto}
+.segmento{display:flex;border:1px solid var(--linea);border-radius:8px;overflow:hidden;background:#fff}
+.segmento button{border:0;background:none;padding:8px 12px;cursor:pointer;font-size:13px}
+.segmento button.activo{background:var(--acento2);color:var(--acento);font-weight:600}
+
+/* Habitaciones y camas */
+.habitaciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hab{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:10px}
+.hab-cab{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.hab-cab b{font-family:var(--mono);font-size:18px}
+.hab-cab span{font-size:11px;color:var(--suave);letter-spacing:.06em}
+.cama{display:flex;gap:10px;align-items:center;width:100%;text-align:left;cursor:pointer;
+  border:1px solid var(--linea);border-radius:8px;background:#fff;padding:8px;margin-top:6px;min-height:52px}
+.cama:hover{border-color:var(--acento)}
+.cama .letra{flex:0 0 30px;height:30px;border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:14px}
+.cama .info{min-width:0;flex:1}
+.cama .nom{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cama .det{font-size:11.5px;color:var(--suave);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cama.libre .letra{border:2px dashed var(--libre);color:var(--libre)}
+.cama.libre .nom{color:var(--libre);font-weight:500}
+.cama.ocupada .letra{background:var(--ocupado);color:#fff}
+.cama.reservada{background:var(--reserva2);border-color:#efd9b0}
+.cama.reservada .letra{background:var(--reserva);color:#fff}
+.cama.fuera{background:var(--fuera2)}
+.cama.fuera .letra{background:var(--fuera);color:#fff}
+.punto{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.mov-UNIDAD-HOMOLOGADA{background:var(--naranja)} .mov-PASAJE-COMERCIAL{background:var(--azul)}
+.mov-PROPIOS-MEDIOS{background:var(--verde)} .mov-LOCALES{background:var(--morado)}
+.etq{font-size:10.5px;padding:1px 6px;border-radius:4px;background:#eef0f2;color:var(--tinta);letter-spacing:.03em}
+.etq.NOCHE{background:#1b2733;color:#fff} .etq.TRANSITO{background:#fdf0dc;color:#8a5a12}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--suave);margin:16px 0 0}
+.leyenda span{display:inline-flex;gap:6px;align-items:center}
+.vacio{color:var(--suave);padding:30px;text-align:center;background:#fff;border:1px dashed var(--linea);border-radius:var(--radio)}
+
+/* Tablas */
+.tabla{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+.tabla th,.tabla td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+.tabla th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--suave);background:#faf9f6;position:sticky;top:0}
+.tabla td.num,.tabla th.num{text-align:right;font-family:var(--mono)}
+.tabla tr.clic{cursor:pointer} .tabla tr.clic:hover td{background:#f7faf8}
+.caja-tabla{border:1px solid var(--linea);border-radius:var(--radio);overflow:auto;max-height:70vh}
+
+/* Ventana */
+.velo{position:fixed;inset:0;background:rgba(20,28,36,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.ventana{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px}
+@media(min-width:700px){.velo{align-items:center}.ventana{border-radius:16px}}
+.ventana .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ventana .cab small{display:block;color:var(--suave);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ventana .cab b{font-size:20px}
+.cerrar{border:0;background:#f0eee9;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;flex:0 0 34px}
+dl.datos{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0;font-size:14px}
+dl.datos dt{color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+dl.datos dd{margin:0}
+.historial{margin-top:18px;border-top:1px solid var(--linea);padding-top:12px}
+.historial h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--suave);margin:0 0 8px}
+.historial li{font-size:13px;margin-bottom:6px}
+.historial ul{padding-left:18px;margin:0}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;
+  padding:10px 16px;border-radius:8px;z-index:60;font-size:14px;max-width:92vw}
+.grande{font-size:28px;font-family:var(--mono);font-weight:700}
+.mi-cama{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.mi-cama div{background:var(--acento2);border-radius:var(--radio);padding:12px}
+.mi-cama span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--acento)}
+.cargando{padding:40px;text-align:center;color:var(--suave)}
+@media print{header.barra,.herramientas,.acciones{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><p class="cargando">Cargando…</p></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* ==========================================================
+   CONFIGURACIÓN — mismo proyecto de Supabase que Lavandería.
+   Esta página vive en el mismo sitio (lavanderiajjc.vercel.app/hospedajes.html),
+   así que comparte la sesión: quien ya entró a lavandería entra directo.
+   ========================================================== */
+const SUPABASE_URL = 'https://bbkijokssatxhchpvdkg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_IdUH8aKFEiH1YIRTDwQRYQ_5dL2qa2a';
+/* ========================================================== */
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const DOMINIO_DNI = '@lavanderia.jjc';   // mismas cuentas que Boletas de Lavandería
+const TURNOS = ['DIA','NOCHE','TRANSITO','OFICINA MARCONA','OFICINA MARCONA - CURSO','CAMBIO A DIA'];
+const MOVILIDAD = [
+  { v:'UNIDAD HOMOLOGADA', color:'FFE8892B' },
+  { v:'PASAJE COMERCIAL',  color:'FF2F6FD6' },
+  { v:'PROPIOS MEDIOS',    color:'FF2E9E55' },
+  { v:'LOCALES',           color:'FF7B4FC4' }
+];
+const MOTIVOS_SALIDA = ['BAJADA / DESCANSO','FIN DE CONTRATO / CESE','RETIRO DEL PROYECTO','OTRO'];
+
+/* ---------- utilidades ---------- */
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fecha = iso => { if(!iso) return '—'; const [a,m,d] = iso.slice(0,10).split('-'); return `${d}/${m}/${a}`; };
+const diaNum = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)) / 864e5;
+const sumarDias = (iso, n) => new Date((diaNum(iso)+n)*864e5).toISOString().slice(0,10);
+const primeroDeMes = () => hoy().slice(0,8) + '01';
+const clsMov = m => m ? 'mov-' + m.replace(/\s+/g,'-') : '';
+const porNumero = (a,b) => String(a).localeCompare(String(b), 'es', { numeric:true });
+const corto = hotel => hotel.includes(' - ') ? hotel.split(' - ').pop() : hotel;
+
+/* Noches de una estadía dentro de [desde, hasta]. La noche de la fecha de check out no cuenta;
+   una estadía abierta cuenta hasta la noche de hoy. */
+function noches(e, desde, hasta){
+  const ini = Math.max(diaNum(e.check_in), diaNum(desde));
+  const finAbierto = e.check_out ? diaNum(e.check_out) : diaNum(hoy()) + 1;
+  const fin = Math.min(finAbierto, diaNum(hasta) + 1);
+  return Math.max(0, fin - ini);
+}
+
+function aviso(t, ms = 3200){
+  const d = document.createElement('div'); d.className = 'toast'; d.textContent = t;
+  document.body.appendChild(d); setTimeout(() => d.remove(), ms);
+}
+function mensajeError(err){
+  const m = err?.message || String(err);
+  if (m.includes('hosp_estadias_dni_activo')) return 'Esa persona ya tiene una cama asignada. Primero registra su salida o usa “Cambiar de cama”.';
+  if (m.includes('hosp_estadias_cama_activa')) return 'Esa cama acaba de ser ocupada por otra persona. Actualiza el mapa.';
+  if (m.includes('fuera de servicio')) return 'La cama está fuera de servicio.';
+  if (m.includes('JWT') || m.includes('Invalid API key')) return 'La página no está bien configurada (anon key). Avísale a Administración.';
+  return m;
+}
+async function traerTodo(consulta){            // supera el límite de 1000 filas de Supabase
+  const filas = []; let desde = 0;
+  for(;;){
+    const { data, error } = await consulta().range(desde, desde + 999);
+    if (error) throw error;
+    filas.push(...data);
+    if (data.length < 1000) return filas;
+    desde += 1000;
+  }
+}
+
+/* ---------- estado ---------- */
+const S = { user:null, rol:null, miHotel:null, dni:null, nombre:'',
+            camas:[], activas:new Map(), hotelSel:null, filtro:'todas', q:'' };
+
+const esAdmin = () => S.rol === 'admin';
+const hotelesLista = () => {
+  const m = new Map();
+  S.camas.forEach(c => { if(!m.has(c.hotel_id)) m.set(c.hotel_id, { id:c.hotel_id, nombre:c.hotel, orden:c.orden }); });
+  return [...m.values()].sort((a,b) => a.orden - b.orden || a.nombre.localeCompare(b.nombre));
+};
+const estadoCama = c => {
+  if (S.activas.has(c.cama_id)) return 'ocupada';
+  if (c.estado_cama === 'reservada') return 'reservada';
+  if (c.estado_cama === 'fuera_servicio') return 'fuera';
+  return 'libre';
+};
+function conteo(camas){
+  const r = { total:0, ocupada:0, libre:0, reservada:0, fuera:0 };
+  camas.forEach(c => { r.total++; r[estadoCama(c)]++; });
+  return r;
+}
+
+async function cargarDatos(){
+  const [camas, activas] = await Promise.all([
+    traerTodo(() => sb.from('hosp_v_camas').select('*')),
+    traerTodo(() => sb.from('hosp_estadias').select('*').eq('estado','activa'))
+  ]);
+  // Recepción solo trabaja con las camas de su hotel
+  const visibles = S.rol === 'recepcion' ? camas.filter(c => c.hotel_id === S.miHotel) : camas;
+  S.camas = visibles.sort((a,b) => a.orden - b.orden || porNumero(a.numero,b.numero) || a.letra.localeCompare(b.letra));
+  S.activas = new Map(activas.map(e => [e.cama_id, e]));
+}
+
+/* ---------- sesión ---------- */
+async function iniciarSesion(){
+  const { data:{ session } } = await sb.auth.getSession();
+  S.user = session?.user || null;
+  if (!S.user) return false;
+  const [{ data:rol }, { data:hotel }, { data:dni }] = await Promise.all([
+    sb.rpc('hosp_rol'), sb.rpc('hosp_mi_hotel'), sb.rpc('hosp_mi_dni')
+  ]);
+  S.rol = rol || 'trabajador'; S.miHotel = hotel; S.dni = dni;
+  S.nombre = S.user.user_metadata?.nombres || S.user.email;
+  return true;
+}
+
+function barra(activo){
+  const enlaces = [];
+  if (S.rol === 'admin' || S.rol === 'recepcion') enlaces.push(['mapa','Mapa de camas'], ['reporte','Pernoctes']);
+  if (S.rol === 'admin') enlaces.push(['ajustes','Hoteles y habitaciones']);
+  enlaces.push(['mi','Mi hospedaje']);
+  const rolTxt = { admin:'Administración', recepcion:'Recepción', trabajador:'Trabajador' }[S.rol];
+  return `<header class="barra">
+    <a class="volver-lav" href="./" title="Volver a Boletas de Lavandería">← Lavandería</a>
+    <div class="marca"><b>Hospedajes CC0174</b><span>JJC Contratistas Generales</span></div>
+    <nav class="menu">${enlaces.map(([r,t]) => `<a href="#/${r}" class="${activo===r?'activo':''}">${t}</a>`).join('')}</nav>
+    <div class="quien">${esc(S.nombre)}<br>${rolTxt}</div>
+    <button class="salir" id="salir">Salir</button>
+  </header>`;
+}
+function enlazarBarra(){
+  document.getElementById('salir')?.addEventListener('click', async () => {
+    await sb.auth.signOut(); S.user = null; location.hash = '#/login'; ruta();
+  });
+}
+
+/* ---------- vistas ---------- */
+function vistaLogin(msg = ''){
+  app.innerHTML = `<main class="login">
+    <div class="tarjeta">
+      <h1>Hospedajes CC0174</h1>
+      <p class="sub">Control de habitaciones y pernocte del personal</p>
+      <form id="flogin">
+        <div><label for="usuario">DNI / carné o correo</label>
+          <input id="usuario" autocomplete="username" required></div>
+        <div><label for="clave">Contraseña</label>
+          <input id="clave" type="password" autocomplete="current-password" required></div>
+        ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+        <div class="acciones"><button class="btn" style="width:100%">Ingresar</button></div>
+      </form>
+      <p class="sub" style="margin:14px 0 0;font-size:13px">Usa la misma cuenta de Boletas de Lavandería.
+        <a href="./">← Volver a Lavandería</a></p>
+    </div></main>`;
+  document.getElementById('flogin').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const u = document.getElementById('usuario').value.trim().toLowerCase();
+    const p = document.getElementById('clave').value;
+    const email = u.includes('@') ? u : u + DOMINIO_DNI;
+    ev.submitter.disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email, password:p });
+    if (error) return vistaLogin('Usuario o contraseña incorrectos.');
+    await iniciarSesion();
+    if (!u.includes('@') && p === u) return vistaCambiarClave(u);
+    location.hash = (S.rol === 'trabajador') ? '#/mi' : '#/mapa'; ruta();
+  });
+}
+
+function vistaCambiarClave(doc, msg = ''){
+  app.innerHTML = `<main class="login"><div class="tarjeta">
+    <h1>Elige una contraseña nueva</h1>
+    <p class="sub">Tu contraseña todavía es tu número de documento. Cámbiala para que nadie más pueda entrar con tu cuenta.</p>
+    <form id="fclave">
+      <div><label for="n1">Contraseña nueva</label><input id="n1" type="password" minlength="6" required autocomplete="new-password"></div>
+      <div style="margin-top:12px"><label for="n2">Repítela</label><input id="n2" type="password" minlength="6" required autocomplete="new-password"></div>
+      ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+      <div class="acciones"><button class="btn" style="width:100%">Guardar contraseña</button></div>
+    </form></div></main>`;
+  document.getElementById('fclave').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const a = document.getElementById('n1').value, b = document.getElementById('n2').value;
+    if (a !== b) return vistaCambiarClave(doc, 'Las dos contraseñas no coinciden.');
+    if (a === doc) return vistaCambiarClave(doc, 'No puede ser tu número de documento.');
+    const { error } = await sb.auth.updateUser({ password:a });
+    if (error) return vistaCambiarClave(doc, mensajeError(error));
+    aviso('Contraseña actualizada');
+    location.hash = (S.rol === 'trabajador') ? '#/mi' : '#/mapa'; ruta();
+  });
+}
+
+/* ----- Mapa de camas ----- */
+async function vistaMapa(recargar = true){
+  if (recargar){
+    app.innerHTML = barra('mapa') + '<p class="cargando">Cargando habitaciones…</p>'; enlazarBarra();
+    try { await cargarDatos(); } catch(e){ app.innerHTML = barra('mapa') + `<main><p class="aviso">${esc(mensajeError(e))}</p></main>`; enlazarBarra(); return; }
+  }
+  const hoteles = hotelesLista();
+  if (S.rol === 'recepcion') S.hotelSel = S.miHotel;
+  if (!hoteles.find(h => h.id === S.hotelSel)) S.hotelSel = hoteles[0]?.id ?? null;
+
+  const g = conteo(S.camas);
+  const camasHotel = S.camas.filter(c => c.hotel_id === S.hotelSel);
+  const k = conteo(camasHotel);
+  const hotel = hoteles.find(h => h.id === S.hotelSel);
+  const pct = k.total ? Math.round(k.ocupada * 100 / k.total) : 0;
+
+  app.innerHTML = barra('mapa') + `<main>
+    <h1>${esc(hotel?.nombre || 'Sin hoteles registrados')}</h1>
+    <p class="sub">${S.rol === 'admin'
+      ? `Todos los hoteles: <b>${g.ocupada}</b> personas alojadas · <b>${g.libre}</b> camas libres de ${g.total}`
+      : 'Vista de recepción: solo tu hotel'}</p>
+    ${S.rol === 'admin' ? `<div class="hoteles" role="tablist">${hoteles.map(h => {
+        const c = conteo(S.camas.filter(x => x.hotel_id === h.id));
+        return `<button role="tab" data-hotel="${h.id}" class="${h.id===S.hotelSel?'activo':''}">${esc(h.nombre)}<small>${c.ocupada}/${c.total}</small></button>`;
+      }).join('')}</div>` : ''}
+    <div class="kpis">
+      <div class="kpi"><b>${k.total}</b><span>Camas</span></div>
+      <div class="kpi"><b>${k.ocupada}</b><span>Ocupadas</span><div class="barra-uso"><i style="width:${pct}%"></i></div></div>
+      <div class="kpi libre"><b>${k.libre}</b><span>Libres</span></div>
+      <div class="kpi reserva"><b>${k.reservada}</b><span>Reservadas</span></div>
+      <div class="kpi fuera"><b>${k.fuera}</b><span>Fuera de servicio</span></div>
+    </div>
+    <div class="herramientas">
+      <input type="search" id="buscar" placeholder="Buscar por DNI, nombre o cargo en ${S.rol==='admin'?'todos los hoteles':'tu hotel'}…" value="${esc(S.q)}">
+      <div class="segmento" role="group" aria-label="Filtrar camas">
+        ${[['todas','Todas'],['libre','Libres'],['ocupada','Ocupadas'],['reservada','Reservadas']]
+          .map(([v,t]) => `<button data-filtro="${v}" class="${S.filtro===v?'activo':''}">${t}</button>`).join('')}
+      </div>
+      <button class="btn sec" id="xlsHab">Excel de habitabilidad</button>
+    </div>
+    <div id="contenido"></div>
+    <div class="leyenda">
+      ${MOVILIDAD.map(m => `<span><i class="punto ${clsMov(m.v)}"></i>${m.v}</span>`).join('')}
+      <span><i class="punto" style="background:var(--reserva)"></i>Reservada</span>
+      <span><i class="punto" style="background:var(--fuera)"></i>Fuera de servicio</span>
+    </div>
+  </main>`;
+  enlazarBarra();
+  app.querySelectorAll('[data-hotel]').forEach(b => b.addEventListener('click', () => { S.hotelSel = +b.dataset.hotel; vistaMapa(false); }));
+  app.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => { S.filtro = b.dataset.filtro; vistaMapa(false); }));
+  const bus = document.getElementById('buscar');
+  bus.addEventListener('input', () => { S.q = bus.value; pintarContenido(); });
+  document.getElementById('xlsHab').addEventListener('click', excelHabitabilidad);
+  pintarContenido();
+}
+
+function tarjetaCama(c, conHotel = false){
+  const st = estadoCama(c), e = S.activas.get(c.cama_id);
+  let nom, det = '';
+  if (st === 'ocupada'){
+    nom = esc(e.nombres);
+    det = `<span class="mono">${esc(e.dni)}</span>${e.turno ? `<span class="etq ${esc(e.turno.split(' ')[0])}">${esc(e.turno)}</span>` : ''}
+           ${e.movilidad ? `<i class="punto ${clsMov(e.movilidad)}" title="${esc(e.movilidad)}"></i>` : ''}`;
+  } else if (st === 'reservada'){ nom = 'Reservada'; det = esc(c.nota || ''); }
+  else if (st === 'fuera'){ nom = 'Fuera de servicio'; det = esc(c.nota || ''); }
+  else nom = 'Libre';
+  const pre = conHotel ? `${esc(corto(c.hotel))} · Hab. ${esc(c.numero)} · ` : '';
+  return `<button class="cama ${st}" data-cama="${c.cama_id}">
+    <span class="letra">${esc(c.letra)}</span>
+    <span class="info"><span class="nom" style="display:block">${nom}</span>
+    <span class="det">${pre}${det}</span></span></button>`;
+}
+
+function pintarContenido(){
+  const cont = document.getElementById('contenido'); if (!cont) return;
+  const q = S.q.trim().toUpperCase();
+  if (q){
+    const res = S.camas.filter(c => {
+      const e = S.activas.get(c.cama_id); if (!e) return false;
+      return [e.dni, e.nombres, e.cargo].some(x => String(x||'').toUpperCase().includes(q));
+    });
+    cont.innerHTML = res.length
+      ? `<div class="habitaciones">${res.map(c => tarjetaCama(c, true)).join('')}</div>`
+      : `<p class="vacio">Nadie alojado coincide con “${esc(S.q)}”.</p>`;
+  } else {
+    const grupos = new Map();
+    S.camas.filter(c => c.hotel_id === S.hotelSel).forEach(c => {
+      if (!grupos.has(c.habitacion_id)) grupos.set(c.habitacion_id, { numero:c.numero, tipo:c.tipo, camas:[] });
+      grupos.get(c.habitacion_id).camas.push(c);
+    });
+    const habs = [...grupos.values()].filter(h => S.filtro === 'todas' || h.camas.some(c => estadoCama(c) === S.filtro));
+    cont.innerHTML = habs.length ? `<div class="habitaciones">${habs.map(h => `
+      <div class="hab"><div class="hab-cab"><b>${esc(h.numero)}</b><span>${esc(h.tipo)}</span></div>
+      ${h.camas.map(c => tarjetaCama(c)).join('')}</div>`).join('')}</div>`
+      : `<p class="vacio">No hay habitaciones con camas en ese estado.</p>`;
+  }
+  cont.querySelectorAll('[data-cama]').forEach(b => b.addEventListener('click', () => abrirCama(+b.dataset.cama)));
+}
+
+/* ----- Ventana de una cama ----- */
+function ventana(html){
+  cerrarVentana();
+  const v = document.createElement('div'); v.className = 'velo'; v.id = 'velo';
+  v.innerHTML = `<div class="ventana" role="dialog" aria-modal="true">${html}</div>`;
+  v.addEventListener('click', ev => { if (ev.target === v) cerrarVentana(); });
+  document.body.appendChild(v);
+  v.querySelector('.cerrar')?.addEventListener('click', cerrarVentana);
+  return v;
+}
+function cerrarVentana(){ document.getElementById('velo')?.remove(); }
+const cabCama = c => `<div class="cab"><div><small>${esc(c.hotel)}</small>
+  <b>Hab. ${esc(c.numero)} · Cama ${esc(c.letra)}</b></div><button class="cerrar" aria-label="Cerrar">×</button></div>`;
+const opciones = (lista, sel, vacio = true) =>
+  (vacio ? '<option value="">—</option>' : '') + lista.map(o => `<option ${o===sel?'selected':''}>${esc(o)}</option>`).join('');
+
+async function abrirCama(id){
+  const c = S.camas.find(x => x.cama_id === id); if (!c) return;
+  const st = estadoCama(c), e = S.activas.get(id);
+  let cuerpo = '';
+  if (st === 'ocupada'){
+    cuerpo = `<dl class="datos">
+      <dt>Nombres</dt><dd><b>${esc(e.nombres)}</b></dd>
+      <dt>DNI</dt><dd class="mono">${esc(e.dni)}</dd>
+      <dt>Cargo</dt><dd>${esc(e.cargo || '—')}</dd>
+      <dt>Turno</dt><dd>${esc(e.turno || '—')}</dd>
+      <dt>Movilidad</dt><dd>${e.movilidad ? `<i class="punto ${clsMov(e.movilidad)}"></i> ${esc(e.movilidad)}` : '—'}</dd>
+      <dt>Check in</dt><dd>${fecha(e.check_in)}</dd>
+      <dt>Noches</dt><dd class="mono">${noches(e, e.check_in, hoy())} hasta hoy</dd>
+      ${e.observaciones ? `<dt>Notas</dt><dd>${esc(e.observaciones)}</dd>` : ''}
+    </dl>
+    ${esAdmin() ? `<div class="acciones">
+      <button class="btn" data-acc="salida">Registrar salida</button>
+      <button class="btn sec" data-acc="cambio">Cambiar de cama</button>
+      <button class="btn sec" data-acc="editar">Editar datos</button>
+      <button class="btn peligro" data-acc="anular">Anular registro</button></div>` : ''}`;
+  } else {
+    const txt = { libre:'Cama libre', reservada:'Cama reservada', fuera:'Fuera de servicio' }[st];
+    cuerpo = `<p><b>${txt}</b>${c.nota ? ` — ${esc(c.nota)}` : ''}</p>
+    ${esAdmin() ? `<div class="acciones">
+      ${st !== 'fuera' ? '<button class="btn" data-acc="asignar">Asignar persona</button>' : ''}
+      ${st === 'libre' ? '<button class="btn sec" data-acc="reservar">Reservar</button>' : ''}
+      ${st === 'reservada' ? '<button class="btn sec" data-acc="liberar">Quitar reserva</button>' : ''}
+      ${st === 'fuera' ? '<button class="btn sec" data-acc="liberar">Volver a habilitar</button>'
+                       : '<button class="btn peligro" data-acc="fuera">Fuera de servicio</button>'}
+    </div>` : ''}`;
+  }
+  const v = ventana(cabCama(c) + cuerpo + `<div class="historial" id="hist"><h3>Últimos ocupantes</h3><p class="sub">Cargando…</p></div>`);
+  v.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => ({
+    salida:()=>formSalida(c,e), cambio:()=>formCambio(c,e), editar:()=>formEditar(c,e), anular:()=>formAnular(c,e),
+    asignar:()=>formAsignar(c), reservar:()=>formEstadoCama(c,'reservada'), fuera:()=>formEstadoCama(c,'fuera_servicio'),
+    liberar:()=>guardarEstadoCama(c,'operativa',null)
+  })[b.dataset.acc]()));
+
+  const { data } = await sb.from('hosp_estadias').select('nombres,dni,check_in,check_out,motivo_salida,estado')
+    .eq('cama_id', id).neq('estado','activa').order('check_in', { ascending:false }).limit(8);
+  const h = document.getElementById('hist');
+  if (h) h.innerHTML = `<h3>Últimos ocupantes</h3>` + (data?.length
+    ? `<ul>${data.map(x => `<li>${esc(x.nombres)} <span class="mono">(${esc(x.dni)})</span> — ${fecha(x.check_in)} al ${fecha(x.check_out)}
+        ${x.estado === 'anulada' ? '<span class="etq">ANULADO</span>' : x.motivo_salida ? `· ${esc(x.motivo_salida)}` : ''}</li>`).join('')}</ul>`
+    : '<p class="sub" style="margin:0">Sin registros anteriores.</p>');
+}
+
+function formAsignar(c, msg = '', datos = {}){
+  const d = { dni:'', nombres:'', cargo:'', turno:'DIA', movilidad:'', check_in:hoy(), observaciones:'', ...datos };
+  const v = ventana(cabCama(c) + `<h2>Asignar persona</h2>
+    <form id="fasig"><div class="campos">
+      <div><label for="dni">DNI / carné</label><input id="dni" inputmode="numeric" required value="${esc(d.dni)}" autocomplete="off"></div>
+      <div><label for="check_in">Check in</label><input id="check_in" type="date" required value="${esc(d.check_in)}"></div>
+    </div>
+    <p class="sub" id="padron" style="margin:6px 0 0;font-size:13px"></p>
+    <div class="campos" style="margin-top:10px">
+      <div style="grid-column:1/-1"><label for="nombres">Nombres y apellidos</label><input id="nombres" required value="${esc(d.nombres)}"></div>
+      <div style="grid-column:1/-1"><label for="cargo">Cargo</label><input id="cargo" value="${esc(d.cargo)}"></div>
+      <div><label for="turno">Turno</label><select id="turno">${opciones(TURNOS, d.turno)}</select></div>
+      <div><label for="movilidad">Movilidad</label><select id="movilidad">${opciones(MOVILIDAD.map(m=>m.v), d.movilidad)}</select></div>
+      <div style="grid-column:1/-1"><label for="observaciones">Observaciones</label><input id="observaciones" value="${esc(d.observaciones)}"></div>
+    </div>
+    ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+    <div class="acciones"><button class="btn">Guardar check in</button><button type="button" class="btn sec" id="volver">Cancelar</button></div>
+    </form>`);
+  v.querySelector('#volver').addEventListener('click', cerrarVentana);
+  const inDni = v.querySelector('#dni');
+  const buscarPadron = async () => {
+    const doc = inDni.value.trim(); const p = v.querySelector('#padron');
+    if (doc.length < 8) { p.textContent = ''; return; }
+    const ya = [...S.activas.values()].find(x => x.dni === doc);
+    if (ya){
+      const cc = S.camas.find(x => x.cama_id === ya.cama_id);
+      p.innerHTML = `<span style="color:var(--alerta)">Ya está alojado en ${esc(cc?.hotel)} · Hab. ${esc(cc?.numero)} · Cama ${esc(cc?.letra)}. Usa “Cambiar de cama”.</span>`;
+      return;
+    }
+    const { data, error } = await sb.from('personal').select('dni,nombres,cargo').eq('dni', doc).maybeSingle();
+    if (error || !data){ p.textContent = error ? '' : 'No figura en el padrón de personal: completa los datos a mano.'; return; }
+    v.querySelector('#nombres').value = data.nombres || '';
+    if (data.cargo) v.querySelector('#cargo').value = data.cargo;
+    p.innerHTML = '<span style="color:var(--acento)">Datos tomados del padrón de personal.</span>';
+  };
+  inDni.addEventListener('change', buscarPadron);
+  inDni.addEventListener('input', () => { if (inDni.value.trim().length === 8) buscarPadron(); });
+  v.querySelector('#fasig').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const val = id => v.querySelector('#'+id).value.trim();
+    const reg = { cama_id:c.cama_id, dni:val('dni'), nombres:val('nombres').toUpperCase(), cargo:val('cargo').toUpperCase() || null,
+                  turno:val('turno') || null, movilidad:val('movilidad') || null, check_in:val('check_in'),
+                  observaciones:val('observaciones') || null };
+    if (reg.check_in > hoy()) return formAsignar(c, 'El check in no puede ser una fecha futura. Para separar la cama usa “Reservar”.', reg);
+    ev.submitter.disabled = true;
+    const { error } = await sb.from('hosp_estadias').insert(reg);
+    if (error) return formAsignar(c, mensajeError(error), reg);
+    cerrarVentana(); aviso(`${reg.nombres} asignado a Hab. ${c.numero}-${c.letra}`); vistaMapa();
+  });
+  inDni.focus();
+}
+
+function formSalida(c, e, msg = ''){
+  const v = ventana(cabCama(c) + `<h2>Registrar salida</h2><p class="sub">${esc(e.nombres)} · check in ${fecha(e.check_in)}</p>
+    <form id="fsal"><div class="campos">
+      <div><label for="fs">Fecha de check out</label><input id="fs" type="date" required min="${e.check_in}" value="${hoy()}"></div>
+      <div><label for="mot">Motivo</label><select id="mot">${opciones(MOTIVOS_SALIDA, MOTIVOS_SALIDA[0], false)}</select></div>
+      <div style="grid-column:1/-1"><label for="obs">Observaciones</label><input id="obs" value="${esc(e.observaciones || '')}"></div>
+    </div>
+    <p class="sub" style="font-size:13px;margin-top:8px">La noche de la fecha de salida ya no se cuenta como pernocte.</p>
+    ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+    <div class="acciones"><button class="btn">Confirmar salida</button><button type="button" class="btn sec" id="volver">Cancelar</button></div></form>`);
+  v.querySelector('#volver').addEventListener('click', () => abrirCama(c.cama_id));
+  v.querySelector('#fsal').addEventListener('submit', async ev => {
+    ev.preventDefault(); ev.submitter.disabled = true;
+    const { error } = await sb.from('hosp_estadias').update({
+      estado:'cerrada', check_out:v.querySelector('#fs').value, motivo_salida:v.querySelector('#mot').value,
+      observaciones:v.querySelector('#obs').value.trim() || null, cerrado_por:S.user.id, cerrado_en:new Date().toISOString()
+    }).eq('id', e.id).eq('estado','activa');
+    if (error) return formSalida(c, e, mensajeError(error));
+    cerrarVentana(); aviso('Salida registrada. La cama quedó libre.'); vistaMapa();
+  });
+}
+
+function formCambio(c, e, msg = ''){
+  const libres = S.camas.filter(x => estadoCama(x) === 'libre' || estadoCama(x) === 'reservada');
+  const hoteles = hotelesLista().filter(h => libres.some(x => x.hotel_id === h.id));
+  const v = ventana(cabCama(c) + `<h2>Cambiar de cama</h2><p class="sub">${esc(e.nombres)}</p>
+    <form id="fcam"><div class="campos">
+      <div><label for="hdest">Hotel</label><select id="hdest">${hoteles.map(h =>
+        `<option value="${h.id}" ${h.id===c.hotel_id?'selected':''}>${esc(h.nombre)}</option>`).join('')}</select></div>
+      <div><label for="cdest">Cama libre</label><select id="cdest" required></select></div>
+      <div><label for="fc">Fecha del cambio</label><input id="fc" type="date" required min="${e.check_in}" max="${hoy()}" value="${hoy()}"></div>
+    </div>
+    ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+    <div class="acciones"><button class="btn">Confirmar cambio</button><button type="button" class="btn sec" id="volver">Cancelar</button></div></form>`);
+  const pintar = () => {
+    const hid = +v.querySelector('#hdest').value;
+    v.querySelector('#cdest').innerHTML = libres.filter(x => x.hotel_id === hid)
+      .map(x => `<option value="${x.cama_id}">Hab. ${esc(x.numero)} · Cama ${esc(x.letra)}${estadoCama(x)==='reservada'?' (reservada)':''}</option>`).join('');
+  };
+  v.querySelector('#hdest').addEventListener('change', pintar); pintar();
+  v.querySelector('#volver').addEventListener('click', () => abrirCama(c.cama_id));
+  v.querySelector('#fcam').addEventListener('submit', async ev => {
+    ev.preventDefault(); ev.submitter.disabled = true;
+    const { error } = await sb.rpc('hosp_cambiar_cama', { p_estadia:e.id, p_cama:+v.querySelector('#cdest').value, p_fecha:v.querySelector('#fc').value });
+    if (error) return formCambio(c, e, mensajeError(error));
+    cerrarVentana(); aviso('Cambio de cama registrado'); vistaMapa();
+  });
+}
+
+function formEditar(c, e, msg = ''){
+  const v = ventana(cabCama(c) + `<h2>Editar datos</h2><p class="sub">${esc(e.nombres)} · <span class="mono">${esc(e.dni)}</span></p>
+    <form id="fed"><div class="campos">
+      <div style="grid-column:1/-1"><label for="cargo">Cargo</label><input id="cargo" value="${esc(e.cargo || '')}"></div>
+      <div><label for="turno">Turno</label><select id="turno">${opciones(TURNOS, e.turno)}</select></div>
+      <div><label for="movilidad">Movilidad</label><select id="movilidad">${opciones(MOVILIDAD.map(m=>m.v), e.movilidad)}</select></div>
+      <div><label for="ci">Check in</label><input id="ci" type="date" max="${hoy()}" value="${e.check_in}"></div>
+      <div style="grid-column:1/-1"><label for="obs">Observaciones</label><input id="obs" value="${esc(e.observaciones || '')}"></div>
+    </div>
+    ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+    <div class="acciones"><button class="btn">Guardar</button><button type="button" class="btn sec" id="volver">Cancelar</button></div></form>`);
+  v.querySelector('#volver').addEventListener('click', () => abrirCama(c.cama_id));
+  v.querySelector('#fed').addEventListener('submit', async ev => {
+    ev.preventDefault(); ev.submitter.disabled = true;
+    const val = id => v.querySelector('#'+id).value.trim();
+    const { error } = await sb.from('hosp_estadias').update({
+      cargo:val('cargo').toUpperCase() || null, turno:val('turno') || null, movilidad:val('movilidad') || null,
+      check_in:val('ci'), observaciones:val('obs') || null }).eq('id', e.id);
+    if (error) return formEditar(c, e, mensajeError(error));
+    cerrarVentana(); aviso('Datos actualizados'); vistaMapa();
+  });
+}
+
+function formAnular(c, e, msg = ''){
+  const v = ventana(cabCama(c) + `<h2>Anular registro</h2>
+    <p class="sub">Úsalo solo si el check in fue un error (persona o cama equivocada). Si la persona se fue, usa “Registrar salida”.
+    Un registro anulado no suma noches, pero queda guardado.</p>
+    <form id="fan"><label for="mot">Motivo de la anulación</label><input id="mot" required minlength="5">
+    ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
+    <div class="acciones"><button class="btn peligro">Anular</button><button type="button" class="btn sec" id="volver">Cancelar</button></div></form>`);
+  v.querySelector('#volver').addEventListener('click', () => abrirCama(c.cama_id));
+  v.querySelector('#fan').addEventListener('submit', async ev => {
+    ev.preventDefault(); ev.submitter.disabled = true;
+    const { error } = await sb.from('hosp_estadias').update({ estado:'anulada', anulado_motivo:v.querySelector('#mot').value.trim(),
+      cerrado_por:S.user.id, cerrado_en:new Date().toISOString() }).eq('id', e.id);
+    if (error) return formAnular(c, e, mensajeError(error));
+    cerrarVentana(); aviso('Registro anulado'); vistaMapa();
+  });
+}
+
+function formEstadoCama(c, estado){
+  const t = estado === 'reservada' ? 'Reservar cama' : 'Poner fuera de servicio';
+  const ph = estado === 'reservada' ? 'Para quién y desde cuándo (ej. PEREZ JUAN — llega 10/12)' : 'Motivo (ej. colchón dañado)';
+  const v = ventana(cabCama(c) + `<h2>${t}</h2><form id="fest"><label for="nota">Nota</label>
+    <input id="nota" required placeholder="${ph}">
+    <div class="acciones"><button class="btn">Guardar</button><button type="button" class="btn sec" id="volver">Cancelar</button></div></form>`);
+  v.querySelector('#volver').addEventListener('click', () => abrirCama(c.cama_id));
+  v.querySelector('#fest').addEventListener('submit', ev => { ev.preventDefault(); guardarEstadoCama(c, estado, v.querySelector('#nota').value.trim()); });
+}
+async function guardarEstadoCama(c, estado, nota){
+  const { error } = await sb.from('hosp_camas').update({ estado, nota }).eq('id', c.cama_id);
+  if (error) return aviso(mensajeError(error));
+  cerrarVentana(); aviso('Cama actualizada'); vistaMapa();
+}
+
+/* ----- Reporte de pernoctes ----- */
+const R = { desde:primeroDeMes(), hasta:hoy(), filas:null };
+async function vistaReporte(){
+  app.innerHTML = barra('reporte') + `<main>
+    <h1>Pernoctes</h1>
+    <p class="sub">Noches dormidas por hotel y por persona en el período. Sirve para cuadrar lo que factura cada hotel.</p>
+    <div class="tarjeta"><form id="frep" class="campos" style="align-items:end">
+      <div><label for="desde">Desde</label><input id="desde" type="date" value="${R.desde}" required></div>
+      <div><label for="hasta">Hasta</label><input id="hasta" type="date" value="${R.hasta}" required></div>
+      <div><button class="btn" style="width:100%">Calcular</button></div>
+    </form></div>
+    <div id="resrep" style="margin-top:16px"></div></main>`;
+  enlazarBarra();
+  document.getElementById('frep').addEventListener('submit', ev => {
+    ev.preventDefault(); R.desde = document.getElementById('desde').value; R.hasta = document.getElementById('hasta').value; calcularReporte();
+  });
+  calcularReporte();
+}
+
+async function calcularReporte(){
+  const caja = document.getElementById('resrep');
+  if (R.hasta < R.desde) { caja.innerHTML = '<p class="aviso">La fecha final es anterior a la inicial.</p>'; return; }
+  caja.innerHTML = '<p class="cargando">Calculando…</p>';
+  try {
+    if (!S.camas.length) await cargarDatos();
+    const est = await traerTodo(() => sb.from('hosp_estadias').select('*').neq('estado','anulada')
+      .lte('check_in', R.hasta).or(`check_out.is.null,check_out.gt.${R.desde}`).order('check_in'));
+    const camaDe = new Map(S.camas.map(c => [c.cama_id, c]));
+    R.filas = est.map(e => {
+      const c = camaDe.get(e.cama_id) || { hotel:'(cama retirada)', numero:'—', letra:'', tipo:'', orden:999 };
+      return { ...e, hotel:c.hotel, numero:c.numero, letra:c.letra, tipo:c.tipo, orden:c.orden, n:noches(e, R.desde, R.hasta) };
+    }).filter(f => f.n > 0);
+  } catch(e){ caja.innerHTML = `<p class="aviso">${esc(mensajeError(e))}</p>`; return; }
+
+  const porHotel = new Map(), porPersona = new Map();
+  R.filas.forEach(f => {
+    const h = porHotel.get(f.hotel) || { hotel:f.hotel, orden:f.orden, noches:0, personas:new Set() };
+    h.noches += f.n; h.personas.add(f.dni); porHotel.set(f.hotel, h);
+    const p = porPersona.get(f.dni) || { dni:f.dni, nombres:f.nombres, cargo:f.cargo, noches:0, hoteles:new Set() };
+    p.noches += f.n; p.hoteles.add(corto(f.hotel)); porPersona.set(f.dni, p);
+  });
+  const hs = [...porHotel.values()].sort((a,b) => a.orden - b.orden);
+  const ps = [...porPersona.values()].sort((a,b) => a.nombres.localeCompare(b.nombres));
+  const total = hs.reduce((s,h) => s + h.noches, 0);
+  const dias = diaNum(R.hasta) - diaNum(R.desde) + 1;
+
+  caja.innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><b>${total.toLocaleString('es-PE')}</b><span>Noches en total</span></div>
+      <div class="kpi"><b>${ps.length}</b><span>Personas</span></div>
+      <div class="kpi"><b>${dias}</b><span>Días del período</span></div>
+      <div class="kpi"><b>${dias ? (total/dias).toFixed(1) : 0}</b><span>Camas/noche promedio</span></div>
+    </div>
+    <div class="acciones" style="margin:0 0 14px"><button class="btn" id="xlsRep">Descargar Excel de pernoctes</button></div>
+    <h2>Por hotel</h2>
+    <div class="caja-tabla" style="margin-bottom:20px"><table class="tabla"><thead><tr><th>Hotel</th><th class="num">Personas</th><th class="num">Noches</th></tr></thead>
+    <tbody>${hs.map(h => `<tr><td>${esc(h.hotel)}</td><td class="num">${h.personas.size}</td><td class="num">${h.noches}</td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td class="num"><b>${ps.length}</b></td><td class="num"><b>${total}</b></td></tr></tbody></table></div>
+    <h2>Por persona</h2>
+    <div class="caja-tabla"><table class="tabla"><thead><tr><th>DNI</th><th>Nombres</th><th>Cargo</th><th>Hotel</th><th class="num">Noches</th></tr></thead>
+    <tbody>${ps.map(p => `<tr><td class="mono">${esc(p.dni)}</td><td>${esc(p.nombres)}</td><td>${esc(p.cargo || '')}</td>
+      <td>${esc([...p.hoteles].join(', '))}</td><td class="num">${p.noches}</td></tr>`).join('') || '<tr><td colspan="5">Sin pernoctes en el período.</td></tr>'}</tbody></table></div>`;
+  document.getElementById('xlsRep').addEventListener('click', () => excelPernoctes(hs, ps));
+}
+
+/* ----- Hoteles y habitaciones (admin) ----- */
+async function vistaAjustes(msg = '', ok = false){
+  app.innerHTML = barra('ajustes') + '<p class="cargando">Cargando…</p>'; enlazarBarra();
+  try { await cargarDatos(); } catch(e){ return; }
+  const { data:hotelesTodos } = await sb.from('hosp_hoteles').select('*').order('orden');
+  const hs = hotelesTodos || [];
+  const opcH = hs.filter(h => h.activo).map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('');
+  app.innerHTML = barra('ajustes') + `<main>
+    <h1>Hoteles y habitaciones</h1>
+    <p class="sub">Agrega lo que falte en el inventario. Las habitaciones con personas alojadas no se pueden retirar.</p>
+    ${msg ? `<p class="aviso ${ok?'ok':''}" style="margin-bottom:14px">${esc(msg)}</p>` : ''}
+    <div class="campos" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+      <form class="tarjeta" id="fhab"><h2>Nueva habitación</h2>
+        <div class="campos">
+          <div style="grid-column:1/-1"><label for="hh">Hotel</label><select id="hh">${opcH}</select></div>
+          <div><label for="hn">Número</label><input id="hn" required></div>
+          <div><label for="ht">Tipo</label><select id="ht"><option value="DOBLE">DOBLE (camas A y B)</option>
+            <option value="SIMPLE">SIMPLE (cama A)</option><option value="TRIPLE">TRIPLE (A, B y C)</option></select></div>
+        </div><div class="acciones"><button class="btn">Agregar habitación</button></div></form>
+
+      <form class="tarjeta" id="fcama"><h2>Agregar cama a una habitación</h2>
+        <div class="campos">
+          <div style="grid-column:1/-1"><label for="ch">Hotel</label><select id="ch">${opcH}</select></div>
+          <div><label for="cn">Habitación</label><input id="cn" required></div>
+          <div><label for="cl">Letra de cama</label><input id="cl" required maxlength="2" placeholder="B"></div>
+        </div><div class="acciones"><button class="btn sec">Agregar cama</button></div></form>
+
+      <form class="tarjeta" id="fret"><h2>Retirar habitación</h2>
+        <div class="campos">
+          <div style="grid-column:1/-1"><label for="rh">Hotel</label><select id="rh">${opcH}</select></div>
+          <div><label for="rn">Habitación</label><input id="rn" required></div>
+        </div><div class="acciones"><button class="btn peligro">Retirar</button></div></form>
+
+      <form class="tarjeta" id="fhot"><h2>Nuevo hotel</h2>
+        <label for="hnom">Nombre</label><input id="hnom" required placeholder="Ej. MARCONA SUITE VII - NOMBRE">
+        <div class="acciones"><button class="btn sec">Agregar hotel</button></div></form>
+    </div>
+    <h2 style="margin-top:24px">Inventario actual</h2>
+    <div class="caja-tabla"><table class="tabla"><thead><tr><th>Hotel</th><th class="num">Habitaciones</th><th class="num">Camas</th><th class="num">Ocupadas</th><th class="num">Libres</th></tr></thead>
+    <tbody>${hotelesLista().map(h => { const cs = S.camas.filter(c => c.hotel_id === h.id); const k = conteo(cs);
+      return `<tr><td>${esc(h.nombre)}</td><td class="num">${new Set(cs.map(c=>c.habitacion_id)).size}</td><td class="num">${k.total}</td><td class="num">${k.ocupada}</td><td class="num">${k.libre}</td></tr>`; }).join('')}</tbody></table></div>
+  </main>`;
+  enlazarBarra();
+  const v = id => document.getElementById(id).value.trim().toUpperCase();
+  const buscarHab = async (hotel, num) => (await sb.from('hosp_habitaciones').select('id,tipo,activo').eq('hotel_id', hotel).eq('numero', num).maybeSingle()).data;
+
+  document.getElementById('fhab').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const hotel = +v('hh'), num = v('hn'), tipo = v('ht');
+    const ya = await buscarHab(hotel, num);
+    if (ya?.activo) return vistaAjustes(`La habitación ${num} ya existe en ese hotel.`);
+    let hid = ya?.id;
+    if (ya) { await sb.from('hosp_habitaciones').update({ activo:true, tipo }).eq('id', hid); }
+    else {
+      const { data, error } = await sb.from('hosp_habitaciones').insert({ hotel_id:hotel, numero:num, tipo }).select('id').single();
+      if (error) return vistaAjustes(mensajeError(error)); hid = data.id;
+    }
+    const letras = { SIMPLE:['A'], DOBLE:['A','B'], TRIPLE:['A','B','C'] }[tipo];
+    const { error } = await sb.from('hosp_camas').upsert(letras.map(l => ({ habitacion_id:hid, letra:l, activo:true })), { onConflict:'habitacion_id,letra' });
+    if (error) return vistaAjustes(mensajeError(error));
+    vistaAjustes(`Habitación ${num} agregada con ${letras.length} cama(s).`, true);
+  });
+  document.getElementById('fcama').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const h = await buscarHab(+v('ch'), v('cn'));
+    if (!h?.activo) return vistaAjustes('Esa habitación no existe en el hotel elegido. Créala primero.');
+    const { error } = await sb.from('hosp_camas').upsert({ habitacion_id:h.id, letra:v('cl'), activo:true }, { onConflict:'habitacion_id,letra' });
+    if (error) return vistaAjustes(mensajeError(error));
+    const n = S.camas.filter(c => c.habitacion_id === h.id).length + 1;
+    if (h.tipo === 'SIMPLE' && n >= 2) await sb.from('hosp_habitaciones').update({ tipo: n === 2 ? 'DOBLE' : 'TRIPLE' }).eq('id', h.id);
+    vistaAjustes(`Cama ${v('cl')} agregada a la habitación ${v('cn')}.`, true);
+  });
+  document.getElementById('fret').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const h = await buscarHab(+v('rh'), v('rn'));
+    if (!h?.activo) return vistaAjustes('Esa habitación no existe en el hotel elegido.');
+    if (S.camas.some(c => c.habitacion_id === h.id && S.activas.has(c.cama_id))) return vistaAjustes('La habitación tiene personas alojadas. Registra su salida o muévelas antes de retirarla.');
+    if (!confirm(`¿Retirar la habitación ${v('rn')}? Dejará de aparecer en el mapa; su historial se conserva.`)) return;
+    const { error } = await sb.from('hosp_habitaciones').update({ activo:false }).eq('id', h.id);
+    if (error) return vistaAjustes(mensajeError(error));
+    vistaAjustes(`Habitación ${v('rn')} retirada.`, true);
+  });
+  document.getElementById('fhot').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const orden = Math.max(0, ...hs.map(h => h.orden)) + 1;
+    const { error } = await sb.from('hosp_hoteles').insert({ nombre:v('hnom'), orden });
+    if (error) return vistaAjustes(mensajeError(error));
+    vistaAjustes(`Hotel ${v('hnom')} agregado. Ahora agrégale sus habitaciones.`, true);
+  });
+}
+
+/* ----- Mi hospedaje (trabajador) ----- */
+async function vistaMi(){
+  app.innerHTML = barra('mi') + '<p class="cargando">Cargando…</p>'; enlazarBarra();
+  if (!S.dni){ app.innerHTML = barra('mi') + `<main><h1>Mi hospedaje</h1><p class="vacio">Esta cuenta no está vinculada a un documento de identidad.</p></main>`; enlazarBarra(); return; }
+  try { if (!S.camas.length) await cargarDatos(); } catch(e){}
+  const { data, error } = await sb.from('hosp_estadias').select('*').eq('dni', S.dni).neq('estado','anulada').order('check_in', { ascending:false });
+  if (error){ app.innerHTML = barra('mi') + `<main><p class="aviso">${esc(mensajeError(error))}</p></main>`; enlazarBarra(); return; }
+  const camaDe = new Map(S.camas.map(c => [c.cama_id, c]));
+  const act = data.find(e => e.estado === 'activa');
+  const c = act && camaDe.get(act.cama_id);
+  const mes = data.reduce((s,e) => s + noches(e, primeroDeMes(), hoy()), 0);
+  app.innerHTML = barra('mi') + `<main>
+    <h1>Mi hospedaje</h1><p class="sub">${esc(S.nombre)} · <span class="mono">${esc(S.dni)}</span></p>
+    <div class="tarjeta">${act && c ? `<h2>Estás alojado en</h2><p class="grande" style="margin:0">${esc(c.hotel)}</p>
+      <div class="mi-cama"><div><span>Habitación</span><b class="grande">${esc(c.numero)}</b></div>
+      <div><span>Cama</span><b class="grande">${esc(c.letra)}</b></div>
+      <div><span>Desde</span><b>${fecha(act.check_in)}</b></div>
+      <div><span>Noches este mes</span><b class="grande">${mes}</b></div></div>`
+      : `<p style="margin:0">No tienes una cama asignada en este momento. Si estás en obra y ya duermes en un hotel, avísale a Administración.</p>`}</div>
+    <h2 style="margin-top:22px">Mis estadías</h2>
+    <div class="caja-tabla"><table class="tabla"><thead><tr><th>Hotel</th><th>Hab.</th><th>Check in</th><th>Check out</th><th class="num">Noches</th></tr></thead>
+    <tbody>${data.map(e => { const k = camaDe.get(e.cama_id) || {};
+      return `<tr><td>${esc(k.hotel || '—')}</td><td class="mono">${esc(k.numero || '')}-${esc(k.letra || '')}</td><td>${fecha(e.check_in)}</td>
+      <td>${e.check_out ? fecha(e.check_out) : '<b>Actual</b>'}</td><td class="num">${noches(e, e.check_in, e.check_out || hoy())}</td></tr>`; }).join('')
+      || '<tr><td colspan="5">Aún no hay estadías registradas.</td></tr>'}</tbody></table></div></main>`;
+  enlazarBarra();
+}
+
+/* ---------- Excel ---------- */
+let excelLib = null;
+async function cargarExcel(){
+  if (excelLib) return excelLib;
+  await new Promise((ok, mal) => { const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+  return excelLib = window.ExcelJS;
+}
+async function descargar(wb, nombre){
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const borde = { top:{style:'thin'}, left:{style:'thin'}, bottom:{style:'thin'}, right:{style:'thin'} };
+const relleno = argb => ({ type:'pattern', pattern:'solid', fgColor:{ argb } });
+function cabecera(ws, fila){
+  ws.getRow(fila).eachCell(c => { c.font = { bold:true, color:{ argb:'FFFFFFFF' } }; c.fill = relleno('FF1B2733'); c.border = borde;
+    c.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; });
+  ws.getRow(fila).height = 30;
+}
+
+async function excelHabitabilidad(){
+  const btn = document.getElementById('xlsHab'); btn.disabled = true; btn.textContent = 'Generando…';
+  try {
+    const ExcelJS = await cargarExcel();
+    const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('GENERAL');
+    ws.mergeCells('A1:H2'); ws.getCell('A1').value = 'TRABAJOS MANTENIMIENTO DE BATEAS, TSF -3, TUBERIAS DE RELAVE';
+    ws.mergeCells('A3:G5'); ws.getCell('A3').value = 'REPORTE DE HABITABILIDAD';
+    ws.getCell('H3').value = 'VERSION: 01'; ws.getCell('H5').value = 'FECHA: ' + fecha(hoy());
+    ['A1','A3'].forEach(a => { ws.getCell(a).font = { bold:true, size:a==='A3'?16:12 }; ws.getCell(a).alignment = { horizontal:'center', vertical:'middle' }; });
+    MOVILIDAD.forEach((m,i) => { const c = ws.getCell(`J${i+2}`); c.value = m.v; c.fill = relleno(m.color); c.font = { bold:true, color:{ argb:'FFFFFFFF' } }; });
+    ws.addRow([]); // fila 6 libre
+    ws.getRow(7).values = ['HOSPEDAJE','HABITACION','TIPO DE HABITACION','DNI','NOMBRES Y APELLIDOS','CARGO','CHECK IN','MOVILIDAD','STATUS','VALOR','TURNO DEL TRABAJADOR'];
+    cabecera(ws, 7);
+    const valor = { ocupada:'OCUPADO', libre:'DISPONIBLE', reservada:'RESERVADO', fuera:'FUERA DE SERVICIO' };
+    S.camas.forEach(c => {
+      const e = S.activas.get(c.cama_id), st = estadoCama(c);
+      const r = ws.addRow([c.hotel, `${corto(c.hotel)} - ${c.numero} - ${c.letra}`, c.tipo, e?.dni || '', e?.nombres || (st !== 'libre' ? (c.nota || '') : ''),
+        e?.cargo || '', e ? new Date(e.check_in + 'T12:00:00') : null, e?.movilidad || '', e ? 'EN OBRA' : '', valor[st], e?.turno || '']);
+      r.eachCell({ includeEmpty:true }, x => { x.border = borde; });
+      r.getCell(7).numFmt = 'dd/mm/yyyy';
+      const m = MOVILIDAD.find(x => x.v === e?.movilidad);
+      if (m) { r.getCell(8).fill = relleno(m.color); r.getCell(8).font = { color:{ argb:'FFFFFFFF' }, bold:true }; }
+      if (st === 'libre') r.getCell(10).fill = relleno('FFDDF2E6');
+      if (st === 'reservada') r.getCell(10).fill = relleno('FFFBF0DC');
+    });
+    [30,30,12,12,38,38,12,20,11,16,22].forEach((w,i) => ws.getColumn(i+1).width = w);
+    ws.autoFilter = { from:'A7', to:'K7' }; ws.views = [{ state:'frozen', ySplit:7 }];
+    await descargar(wb, `Habitabilidad_CC0174_${hoy()}.xlsx`);
+  } catch(e){ aviso('No se pudo generar el Excel: ' + mensajeError(e)); }
+  btn.disabled = false; btn.textContent = 'Excel de habitabilidad';
+}
+
+async function excelPernoctes(hs, ps){
+  try {
+    const ExcelJS = await cargarExcel(); const wb = new ExcelJS.Workbook();
+    const titulo = (ws, t, cols) => { ws.mergeCells(1,1,1,cols); ws.getCell('A1').value = t; ws.getCell('A1').font = { bold:true, size:13 };
+      ws.mergeCells(2,1,2,cols); ws.getCell('A2').value = `Período: ${fecha(R.desde)} al ${fecha(R.hasta)} · Generado ${new Date().toLocaleString('es-PE')}`; };
+    const w1 = wb.addWorksheet('Por hotel'); titulo(w1, 'PERNOCTES POR HOTEL — CC0174', 3);
+    w1.getRow(4).values = ['HOTEL','PERSONAS','NOCHES']; cabecera(w1, 4);
+    hs.forEach(h => w1.addRow([h.hotel, h.personas.size, h.noches]).eachCell(c => c.border = borde));
+    const t = w1.addRow(['TOTAL', ps.length, hs.reduce((s,h) => s + h.noches, 0)]); t.font = { bold:true }; t.eachCell(c => c.border = borde);
+    [40,12,12].forEach((w,i) => w1.getColumn(i+1).width = w);
+
+    const w2 = wb.addWorksheet('Por persona'); titulo(w2, 'PERNOCTES POR PERSONA — CC0174', 5);
+    w2.getRow(4).values = ['DNI','NOMBRES Y APELLIDOS','CARGO','HOTEL','NOCHES']; cabecera(w2, 4);
+    ps.forEach(p => w2.addRow([p.dni, p.nombres, p.cargo || '', [...p.hoteles].join(', '), p.noches]).eachCell(c => c.border = borde));
+    [12,38,38,26,10].forEach((w,i) => w2.getColumn(i+1).width = w); w2.autoFilter = { from:'A4', to:'E4' };
+
+    const w3 = wb.addWorksheet('Detalle estadías'); titulo(w3, 'DETALLE DE ESTADÍAS — CC0174', 11);
+    w3.getRow(4).values = ['HOTEL','HABITACION','CAMA','DNI','NOMBRES Y APELLIDOS','CARGO','TURNO','CHECK IN','CHECK OUT','MOTIVO SALIDA','NOCHES EN PERÍODO']; cabecera(w3, 4);
+    [...R.filas].sort((a,b) => a.orden - b.orden || porNumero(a.numero,b.numero) || a.letra.localeCompare(b.letra) || a.check_in.localeCompare(b.check_in))
+      .forEach(f => { const r = w3.addRow([f.hotel, f.numero, f.letra, f.dni, f.nombres, f.cargo || '', f.turno || '',
+        new Date(f.check_in + 'T12:00:00'), f.check_out ? new Date(f.check_out + 'T12:00:00') : 'EN CURSO', f.motivo_salida || '', f.n]);
+        r.eachCell(c => c.border = borde); r.getCell(8).numFmt = 'dd/mm/yyyy'; r.getCell(9).numFmt = 'dd/mm/yyyy'; });
+    [30,10,6,12,36,34,18,12,12,22,12].forEach((w,i) => w3.getColumn(i+1).width = w); w3.autoFilter = { from:'A4', to:'K4' };
+    await descargar(wb, `Pernoctes_CC0174_${R.desde}_al_${R.hasta}.xlsx`);
+  } catch(e){ aviso('No se pudo generar el Excel: ' + mensajeError(e)); }
+}
+
+/* ---------- rutas ---------- */
+async function ruta(){
+  cerrarVentana();
+  if (!S.user && !(await iniciarSesion())) return vistaLogin();
+  const r = (location.hash || '').replace('#/','') || (S.rol === 'trabajador' ? 'mi' : 'mapa');
+  const gestion = S.rol === 'admin' || S.rol === 'recepcion';
+  if (r === 'mapa' && gestion) return vistaMapa();
+  if (r === 'reporte' && gestion) return vistaReporte();
+  if (r === 'ajustes' && S.rol === 'admin') return vistaAjustes();
+  return vistaMi();
+}
+window.addEventListener('hashchange', ruta);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrarVentana(); });
+ruta();
+</script>
+</body>
+</html>

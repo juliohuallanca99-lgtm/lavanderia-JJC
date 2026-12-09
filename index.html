@@ -157,7 +157,7 @@
   .tj:nth-child(3) .icon-circle{background:#e8e2ff}
   .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;align-self:flex-start;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;margin-top:16px;position:relative;z-index:1}
   .cta::after{content:'›';font-size:21px;line-height:12px}
-  .cta.azul{background:#063d91}.cta.verde{background:#009c7e}.cta.morado{background:#4333a5}
+  .cta.azul{background:#063d91}.cta.verde{background:#009c7e}.cta.morado{background:#4333a5}.cta.hosp{background:#0e5a47}
   .buscador{
     display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #dbe3f0;
     border-radius:999px; padding:8px 9px 8px 20px; margin:26px auto 0; max-width:900px;
@@ -759,6 +759,7 @@ function vistaPortal(){
   const icoShield = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>`;
   const icoClock = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
   const icoLeaf = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 10-15Z"/><path d="M4 21c3-5 7-8 12-10"/></svg>`;
+  const icoCama = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>`;
   app.innerHTML = `
     <header class="topbar">
       <div class="topbar-in">
@@ -846,6 +847,12 @@ function vistaPortal(){
           <h2>Consultar mi ropa</h2>
           <p>Revisa el estado de tus prendas y conoce en qué etapa se encuentran.</p>
           <span class="cta verde">Consultar estado</span>
+        </a>
+        <a class="tj" href="hospedajes.html#/mi" data-sin-img>
+          <div class="icon-circle">${icoCama}</div>
+          <h2>Mi hospedaje</h2>
+          <p>Revisa en qué hotel, habitación y cama estás alojado, y tus noches del mes.</p>
+          <span class="cta hosp">Ver mi cama</span>
         </a>`}
         ${quien !== 'gestion' ? '' : `
         <a class="tj" href="#/panel" style="--img:url('gestion.jpg')">
@@ -854,6 +861,13 @@ function vistaPortal(){
           <p>Acceso para recepción, lavandería y personal autorizado.</p>
           <span class="cta morado">${quien === 'gestion' ? 'Ir a mi panel' : 'Ingresar'}</span>
         </a>`}
+        ${quien === 'gestion' && ['admin','ssgg','recepcion'].includes(perfil.rol) ? `
+        <a class="tj" href="hospedajes.html#/mapa" data-sin-img>
+          <div class="icon-circle">${icoCama}</div>
+          <h2>Hospedajes</h2>
+          <p>Hoteles, habitaciones y camas: quién está alojado y las noches de pernocte.</p>
+          <span class="cta hosp">Ver mapa de camas</span>
+        </a>` : ''}
       </div>
 
 
@@ -1691,6 +1705,7 @@ async function vistaPanel(){
       <p class="sub">${esc(perfil.nombre)} · ${ambito()}</p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         ${perfil.gestiona_padron ? `<a class="btn2" href="#/personal">Personal</a>` : ''}
+        ${['admin','ssgg','recepcion'].includes(perfil.rol) ? `<a class="btn2" href="hospedajes.html#/mapa">Hospedajes</a>` : ''}
         <button class="btn2" id="salir">Salir</button>
       </div>
     </header>
