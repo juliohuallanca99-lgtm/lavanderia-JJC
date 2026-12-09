@@ -5,35 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Hospedajes CC0174 · JJC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --papel:#f3f1ec; --hoja:#ffffff; --tinta:#1b2733; --suave:#5d6b78; --linea:#dcd8cf;
+  --papel:#E6ECF5; --hoja:#ffffff; --tinta:#202040; --suave:#5B6478; --linea:#DCE3EE; --sello:#C8102E;
   --acento:#0e5a47; --acento2:#e3efe9; --libre:#1f8a5b; --ocupado:#1b2733;
   --reserva:#b7791f; --reserva2:#fbf0dc; --fuera:#8a8f96; --fuera2:#eceef0; --alerta:#b42318; --alerta2:#fdecea;
   --naranja:#e8892b; --azul:#2f6fd6; --verde:#2e9e55; --morado:#7b4fc4;
-  --radio:10px; --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  --radio:16px; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--papel);color:var(--tinta);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  font:15px/1.45 'IBM Plex Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{font-family:'IBM Plex Serif',Georgia,serif;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acento)}
 .mono{font-family:var(--mono)}
 .oculto{display:none!important}
 
-/* Barra superior */
-header.barra{position:sticky;top:0;z-index:20;background:var(--tinta);color:#fff;
-  display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
-.marca{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
-.marca b{font-size:16px;letter-spacing:.02em}
-.marca span{font-size:11px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
-nav.menu{display:flex;gap:4px;flex-wrap:wrap}
-nav.menu a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:14px;opacity:.8}
-nav.menu a.activo{background:rgba(255,255,255,.14);opacity:1}
-.quien{font-size:12px;opacity:.75;text-align:right}
-.volver-lav{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;opacity:.9}
-.salir{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
-
+/* Menú lateral (mismo estilo que el panel de Lavandería) */
+#app.con-menu{max-width:1400px;margin:24px auto;padding:22px;background:#F3F6FB;border-radius:26px;
+  box-shadow:0 24px 60px rgba(32,32,64,.08);display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.lat{flex:1 1 250px;max-width:280px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.lat-marca{display:flex;align-items:center;gap:10px;padding:4px 6px;text-decoration:none;color:var(--tinta)}
+.lat-marca b{display:block;font-size:17px}.lat-marca small{display:block;font-size:12px;color:var(--suave);font-family:var(--mono)}
+.lat-logo{width:38px;height:38px;border-radius:10px;background:var(--sello);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px}
+.lat-quien{background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.lat-quien b{display:block;font-size:14.5px;line-height:1.25}.lat-quien small{display:block;font-size:12.5px;color:var(--suave)}
+.lat-av{flex:0 0 44px;height:44px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700}
+.lat-tit{margin:6px 10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.lat-nav{display:flex;flex-direction:column;gap:3px}
+.lat-nav a,.lat-nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:14px;
+  background:none;color:var(--tinta);font-size:15px;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s}
+.lat-nav a:hover,.lat-nav button:hover{background:#E6EBF4}
+.lat-nav a.activo,.lat-nav button.activo{background:var(--tinta);color:#fff;font-weight:600}
+.lat-nav span{flex:1}
+.lat-nav em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--suave)}
+.lat-nav .activo em{color:#fff}
+.lat-hoteles{max-height:360px;overflow:auto}
+.lat-pie{border-top:1px solid var(--linea);padding-top:10px}
+.lat-aviso{background:var(--acento);color:#fff;border-radius:20px;padding:16px 18px}
+.lat-aviso b{display:block;font-size:22px;font-family:var(--mono)}.lat-aviso span{font-size:13px;color:#CFE6DC}
+#app.con-menu > main{flex:999 1 560px;min-width:0;max-width:none;margin:0;padding:0}
+@media(max-width:900px){
+  #app.con-menu{margin:0;border-radius:0;padding:16px}
+  .lat{max-width:none;flex-basis:100%}
+  .lat-nav.lat-hoteles{flex-direction:row;overflow-x:auto;max-height:none}
+  .lat-nav.lat-hoteles button{width:auto;flex:0 0 auto;white-space:nowrap}
+}
 main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
 h1{font-size:22px;margin:0 0 4px}
 h2{font-size:17px;margin:0 0 10px}
@@ -71,7 +91,7 @@ input[readonly]{background:#f6f5f2;color:var(--suave)}
 
 /* Indicadores */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:10px 14px}
+.kpi{background:#fff;border:0;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(32,32,64,.06)}
 .kpi b{display:block;font-family:var(--mono);font-size:24px;line-height:1.1}
 .kpi span{font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
 .kpi.libre b{color:var(--libre)} .kpi.reserva b{color:var(--reserva)} .kpi.fuera b{color:var(--fuera)}
@@ -86,7 +106,7 @@ input[readonly]{background:#f6f5f2;color:var(--suave)}
 
 /* Habitaciones y camas */
 .habitaciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.hab{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:10px}
+.hab{background:#fff;border:0;border-radius:var(--radio);padding:12px;box-shadow:0 4px 14px rgba(32,32,64,.05)}
 .hab-cab{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .hab-cab b{font-family:var(--mono);font-size:18px}
 .hab-cab span{font-size:11px;color:var(--suave);letter-spacing:.06em}
@@ -145,7 +165,7 @@ dl.datos dd{margin:0}
 .mi-cama div{background:var(--acento2);border-radius:var(--radio);padding:12px}
 .mi-cama span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--acento)}
 .cargando{padding:40px;text-align:center;color:var(--suave)}
-@media print{header.barra,.herramientas,.acciones{display:none}}
+@media print{.lat,.herramientas,.acciones{display:none}}
 </style>
 </head>
 <body>
@@ -267,29 +287,65 @@ async function iniciarSesion(){
   return true;
 }
 
+const ico = (p, color='currentColor') =>
+  `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICO = {
+  mapa:'<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+  ingreso:'<path d="M10 17l5-5-5-5M15 12H3M15 4h4v16h-4"/>',
+  salidas:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+  reporte:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  ajustes:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
+  mi:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/>',
+  hotel:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/>',
+  clave:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  lav:'<path d="M15 18l-6-6 6-6"/>'
+};
+const iniciales = n => String(n || '').trim().split(/\s+/).slice(0,2).map(x => x[0] || '').join('').toUpperCase();
+
 function barra(activo){
+  app.className = 'con-menu';
+  const gestion = S.rol === 'admin' || S.rol === 'recepcion';
   const enlaces = [];
-  if (S.rol === 'admin' || S.rol === 'recepcion') enlaces.push(['mapa','Mapa de camas'], ['reporte','Pernoctes']);
+  if (gestion) enlaces.push(['mapa','Mapa de camas'], ['ingreso','Ingreso de personal'], ['salidas','Salidas en grupo'], ['reporte','Pernoctes']);
   if (S.rol === 'admin') enlaces.push(['ajustes','Hoteles y habitaciones']);
   enlaces.push(['mi','Mi hospedaje']);
   const rolTxt = { admin:'Administración', recepcion:'Recepción', trabajador:'Trabajador' }[S.rol];
-  return `<header class="barra">
-    <a class="volver-lav" href="./" title="Volver a Boletas de Lavandería">← Lavandería</a>
-    <div class="marca"><b>Hospedajes CC0174</b><span>JJC Contratistas Generales</span></div>
-    <nav class="menu">${enlaces.map(([r,t]) => `<a href="#/${r}" class="${activo===r?'activo':''}">${t}</a>`).join('')}</nav>
-    <div class="quien">${esc(S.nombre)}<br>${rolTxt}</div>
-    <a class="volver-lav" href="#/clave">Cambiar contraseña</a>
-    <button class="salir" id="salir">Salir</button>
-  </header>`;
+  const hoteles = S.rol === 'admin' && S.camas.length ? hotelesLista() : [];
+  const libres = gestion && S.camas.length ? conteo(S.camas).libre : null;
+  return `<aside class="lat">
+    <a class="lat-marca" href="#/${gestion ? 'mapa' : 'mi'}"><span class="lat-logo">JJC</span>
+      <span><b>Hospedajes</b><small>CC0174</small></span></a>
+    <div class="lat-quien"><span class="lat-av">${esc(iniciales(S.nombre))}</span>
+      <span><b>${esc(S.nombre)}</b><small>${rolTxt}</small></span></div>
+    <nav class="lat-nav" aria-label="Secciones">
+      ${enlaces.map(([r,t]) => `<a href="#/${r}" class="${activo===r?'activo':''}">${ico(ICO[r])}<span>${t}</span></a>`).join('')}
+    </nav>
+    ${hoteles.length ? `<div><p class="lat-tit">Hoteles</p>
+      <nav class="lat-nav lat-hoteles" aria-label="Hoteles">${hoteles.map(h => {
+        const c = conteo(S.camas.filter(x => x.hotel_id === h.id)); const on = activo === 'mapa' && h.id === S.hotelSel;
+        return `<button data-hotel="${h.id}" class="${on?'activo':''}">${ico(ICO.hotel, on ? '#fff' : '#0e5a47')}<span>${esc(corto(h.nombre))}</span><em>${c.ocupada}/${c.total}</em></button>`;
+      }).join('')}</nav></div>` : ''}
+    ${libres !== null ? `<div class="lat-aviso"><b>${libres}</b><span>camas libres ${S.rol === 'admin' ? 'en todos los hoteles' : 'en tu hotel'}</span></div>` : ''}
+    <nav class="lat-nav lat-pie" aria-label="Cuenta">
+      <a href="./">${ico(ICO.lav)}<span>Volver a Lavandería</span></a>
+      <a href="#/clave">${ico(ICO.clave)}<span>Cambiar contraseña</span></a>
+      <button id="salir">${ico(ICO.salidas, '#5B6478')}<span>Salir</span></button>
+    </nav>
+  </aside>`;
 }
 function enlazarBarra(){
   document.getElementById('salir')?.addEventListener('click', async () => {
     await sb.auth.signOut(); S.user = null; location.hash = '#/login'; ruta();
   });
+  document.querySelectorAll('.lat [data-hotel]').forEach(b => b.addEventListener('click', () => {
+    S.hotelSel = +b.dataset.hotel; S.q = '';
+    if (location.hash === '#/mapa') vistaMapa(false); else location.hash = '#/mapa';
+  }));
 }
 
 /* ---------- vistas ---------- */
 function vistaLogin(msg = ''){
+  app.className = '';
   app.innerHTML = `<main class="login">
     <div class="tarjeta">
       <h1>Hospedajes CC0174</h1>
@@ -320,6 +376,7 @@ function vistaLogin(msg = ''){
 }
 
 function vistaCambiarClave(doc, msg = '', voluntario = false){
+  app.className = '';
   app.innerHTML = `<main class="login"><div class="tarjeta">
     <h1>${voluntario ? 'Cambiar contraseña' : 'Elige una contraseña nueva'}</h1>
     <p class="sub">${voluntario ? 'Sirve también para Boletas de Lavandería: es la misma cuenta.'
@@ -346,7 +403,7 @@ function vistaCambiarClave(doc, msg = '', voluntario = false){
 /* ----- Mapa de camas ----- */
 async function vistaMapa(recargar = true){
   if (recargar){
-    app.innerHTML = barra('mapa') + '<p class="cargando">Cargando habitaciones…</p>'; enlazarBarra();
+    app.innerHTML = barra('mapa') + '<main><p class="cargando">Cargando habitaciones…</p></main>'; enlazarBarra();
     try { await cargarDatos(); } catch(e){ app.innerHTML = barra('mapa') + `<main><p class="aviso">${esc(mensajeError(e))}</p></main>`; enlazarBarra(); return; }
   }
   const hoteles = hotelesLista();
@@ -364,10 +421,6 @@ async function vistaMapa(recargar = true){
     <p class="sub">${S.rol === 'admin'
       ? `Todos los hoteles: <b>${g.ocupada}</b> personas alojadas · <b>${g.libre}</b> camas libres de ${g.total}`
       : 'Vista de recepción: solo tu hotel'}</p>
-    ${S.rol === 'admin' ? `<div class="hoteles" role="tablist">${hoteles.map(h => {
-        const c = conteo(S.camas.filter(x => x.hotel_id === h.id));
-        return `<button role="tab" data-hotel="${h.id}" class="${h.id===S.hotelSel?'activo':''}">${esc(h.nombre)}<small>${c.ocupada}/${c.total}</small></button>`;
-      }).join('')}</div>` : ''}
     <div class="kpis">
       <div class="kpi"><b>${k.total}</b><span>Camas</span></div>
       <div class="kpi"><b>${k.ocupada}</b><span>Ocupadas</span><div class="barra-uso"><i style="width:${pct}%"></i></div></div>
@@ -391,7 +444,6 @@ async function vistaMapa(recargar = true){
     </div>
   </main>`;
   enlazarBarra();
-  app.querySelectorAll('[data-hotel]').forEach(b => b.addEventListener('click', () => { S.hotelSel = +b.dataset.hotel; vistaMapa(false); }));
   app.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => { S.filtro = b.dataset.filtro; vistaMapa(false); }));
   const bus = document.getElementById('buscar');
   bus.addEventListener('input', () => { S.q = bus.value; pintarContenido(); });
@@ -728,7 +780,7 @@ async function calcularReporte(){
 
 /* ----- Hoteles y habitaciones (admin) ----- */
 async function vistaAjustes(msg = '', ok = false){
-  app.innerHTML = barra('ajustes') + '<p class="cargando">Cargando…</p>'; enlazarBarra();
+  app.innerHTML = barra('ajustes') + '<main><p class="cargando">Cargando…</p></main>'; enlazarBarra();
   try { await cargarDatos(); } catch(e){ return; }
   const { data:hotelesTodos } = await sb.from('hosp_hoteles').select('*').order('orden');
   const hs = hotelesTodos || [];
@@ -819,7 +871,7 @@ async function vistaAjustes(msg = '', ok = false){
 
 /* ----- Mi hospedaje (trabajador) ----- */
 async function vistaMi(){
-  app.innerHTML = barra('mi') + '<p class="cargando">Cargando…</p>'; enlazarBarra();
+  app.innerHTML = barra('mi') + '<main><p class="cargando">Cargando…</p></main>'; enlazarBarra();
   if (!S.dni){ app.innerHTML = barra('mi') + `<main><h1>Mi hospedaje</h1><p class="vacio">Esta cuenta no está vinculada a un documento de identidad.</p></main>`; enlazarBarra(); return; }
   try { if (!S.camas.length) await cargarDatos(); } catch(e){}
   const { data, error } = await sb.from('hosp_estadias').select('*').eq('dni', S.dni).neq('estado','anulada').order('check_in', { ascending:false });
@@ -843,6 +895,207 @@ async function vistaMi(){
       <td>${e.check_out ? fecha(e.check_out) : '<b>Actual</b>'}</td><td class="num">${noches(e, e.check_in, e.check_out || hoy())}</td></tr>`; }).join('')
       || '<tr><td colspan="5">Aún no hay estadías registradas.</td></tr>'}</tbody></table></div></main>`;
   enlazarBarra();
+}
+
+/* ----- Ingreso de personal (rotación) ----- */
+const ING = { hotel:null, ultimo:null };
+async function vistaIngreso(msg = '', ok = false, datos = {}){
+  app.innerHTML = barra('ingreso') + '<main><p class="cargando">Cargando…</p></main>'; enlazarBarra();
+  try { await cargarDatos(); } catch(e){ app.innerHTML = barra('ingreso') + `<main><p class="aviso">${esc(mensajeError(e))}</p></main>`; enlazarBarra(); return; }
+  const hoteles = hotelesLista();
+  if (S.rol === 'recepcion') ING.hotel = S.miHotel;
+  if (!hoteles.find(h => h.id === ING.hotel)) ING.hotel = S.hotelSel ?? hoteles[0]?.id ?? null;
+  const d = { dni:'', nombres:'', cargo:'', turno:'DIA', movilidad:'', check_in:hoy(), observaciones:'', cama:'', ...datos };
+
+  app.innerHTML = barra('ingreso') + `<main>
+    <h1>Ingreso de personal</h1>
+    <p class="sub">Para quien llega o vuelve de su descanso. Escribe el DNI: si su cama anterior está libre, se propone sola.</p>
+    ${msg ? `<p class="aviso ${ok?'ok':''}" style="margin:0 0 14px">${esc(msg)}</p>` : ''}
+    <div class="campos" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+      <form class="tarjeta" id="fing">
+        <div class="campos">
+          <div><label for="dni">DNI / carné</label><input id="dni" inputmode="numeric" required autocomplete="off" value="${esc(d.dni)}"></div>
+          <div><label for="check_in">Fecha de ingreso</label><input id="check_in" type="date" required max="${hoy()}" value="${esc(d.check_in)}"></div>
+        </div>
+        <div id="pista" class="sub" style="margin:10px 0 0;font-size:13.5px"></div>
+        <div class="campos" style="margin-top:12px">
+          <div style="grid-column:1/-1"><label for="nombres">Nombres y apellidos</label><input id="nombres" required value="${esc(d.nombres)}"></div>
+          <div style="grid-column:1/-1"><label for="cargo">Cargo</label><input id="cargo" value="${esc(d.cargo)}"></div>
+          <div><label for="hotel">Hotel</label><select id="hotel" ${S.rol==='recepcion'?'disabled':''}>${hoteles.map(h =>
+            `<option value="${h.id}" ${h.id===ING.hotel?'selected':''}>${esc(h.nombre)}</option>`).join('')}</select></div>
+          <div><label for="cama">Cama libre</label><select id="cama" required></select></div>
+          <div><label for="turno">Turno</label><select id="turno">${opciones(TURNOS, d.turno)}</select></div>
+          <div><label for="movilidad">Movilidad</label><select id="movilidad">${opciones(MOVILIDAD.map(m=>m.v), d.movilidad)}</select></div>
+          <div style="grid-column:1/-1"><label for="observaciones">Observaciones</label><input id="observaciones" value="${esc(d.observaciones)}"></div>
+        </div>
+        <div class="acciones"><button class="btn" id="guardarIng">Registrar ingreso</button></div>
+      </form>
+      <section class="tarjeta" id="movHoy"><h2>Movimientos de hoy</h2><p class="sub">Cargando…</p></section>
+    </div></main>`;
+  enlazarBarra();
+
+  const v = id => document.getElementById(id);
+  const libresDe = hid => S.camas.filter(c => c.hotel_id === hid && ['libre','reservada'].includes(estadoCama(c)));
+  const pintarCamas = (preferida) => {
+    const lista = libresDe(+v('hotel').value);
+    v('cama').innerHTML = lista.length ? lista.map(c => `<option value="${c.cama_id}" ${c.cama_id===preferida?'selected':''}>Hab. ${esc(c.numero)} · Cama ${esc(c.letra)}${estadoCama(c)==='reservada' ? ' (reservada)' : ''}</option>`).join('')
+      : '<option value="">No hay camas libres en este hotel</option>';
+  };
+  pintarCamas(+d.cama || null);
+  v('hotel').addEventListener('change', () => { ING.hotel = +v('hotel').value; pintarCamas(); });
+
+  const buscar = async () => {
+    const doc = v('dni').value.trim(), p = v('pista');
+    if (doc.length < 8) { p.textContent = ''; return; }
+    const ya = [...S.activas.values()].find(x => x.dni === doc);
+    if (ya){ const c = S.camas.find(x => x.cama_id === ya.cama_id);
+      p.innerHTML = `<span style="color:var(--alerta)">Ya está alojado en ${esc(c?.hotel || 'otro hotel')} · Hab. ${esc(c?.numero || '')}-${esc(c?.letra || '')}. Si se cambia, usa “Cambiar de cama” en el mapa.</span>`; return; }
+    const [pad, ult] = await Promise.all([
+      sb.from('personal').select('dni,nombres,cargo').eq('dni', doc).maybeSingle(),
+      sb.from('hosp_estadias').select('cama_id,turno,movilidad,check_out,nombres,cargo').eq('dni', doc).eq('estado','cerrada')
+        .order('check_out', { ascending:false }).limit(1).maybeSingle()
+    ]);
+    const datosP = pad.data || ult.data;
+    if (datosP){ v('nombres').value = datosP.nombres || ''; if (datosP.cargo) v('cargo').value = datosP.cargo; }
+    const txt = [];
+    if (pad.data) txt.push('Datos tomados del padrón de personal.');
+    else if (!ult.data) txt.push('No figura en el padrón: completa los datos a mano.');
+    if (ult.data){
+      if (ult.data.turno) v('turno').value = ult.data.turno;
+      if (ult.data.movilidad) v('movilidad').value = ult.data.movilidad;
+      const c = S.camas.find(x => x.cama_id === ult.data.cama_id);
+      if (c){
+        const libre = ['libre','reservada'].includes(estadoCama(c));
+        txt.push(`Su última cama fue <b>${esc(corto(c.hotel))} · Hab. ${esc(c.numero)}-${esc(c.letra)}</b> (salió el ${fecha(ult.data.check_out)}) — ${libre ? '<b style="color:var(--libre)">está libre, ya quedó elegida</b>' : 'ahora está ocupada, elige otra'}.`);
+        if (libre && !v('hotel').disabled){ v('hotel').value = c.hotel_id; ING.hotel = c.hotel_id; }
+        pintarCamas(libre ? c.cama_id : null);
+      }
+    }
+    p.innerHTML = txt.join(' ');
+  };
+  v('dni').addEventListener('change', buscar);
+  v('dni').addEventListener('input', () => { if (v('dni').value.trim().length === 8) buscar(); });
+
+  v('fing').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const reg = { cama_id:+v('cama').value, dni:v('dni').value.trim(), nombres:v('nombres').value.trim().toUpperCase(),
+      cargo:v('cargo').value.trim().toUpperCase() || null, turno:v('turno').value || null, movilidad:v('movilidad').value || null,
+      check_in:v('check_in').value, observaciones:v('observaciones').value.trim() || null };
+    const volver = { ...reg, cama:reg.cama_id };
+    if (!reg.cama_id) return vistaIngreso('Elige una cama libre.', false, volver);
+    v('guardarIng').disabled = true;
+    const { error } = await sb.from('hosp_estadias').insert(reg);
+    if (error) return vistaIngreso(mensajeError(error), false, volver);
+    const c = S.camas.find(x => x.cama_id === reg.cama_id);
+    vistaIngreso(`${reg.nombres} ingresó a ${corto(c.hotel)} · Hab. ${c.numero}-${c.letra}. Puedes registrar al siguiente.`, true, { check_in:reg.check_in });
+  });
+  v('dni').focus();
+  pintarMovimientos();
+}
+
+async function pintarMovimientos(){
+  const caja = document.getElementById('movHoy'); if (!caja) return;
+  const h = hoy();
+  const { data, error } = await sb.from('hosp_estadias').select('*').neq('estado','anulada')
+    .or(`check_in.eq.${h},check_out.eq.${h}`).order('creado_en', { ascending:false });
+  if (!document.getElementById('movHoy')) return;
+  if (error){ caja.innerHTML = `<h2>Movimientos de hoy</h2><p class="aviso">${esc(mensajeError(error))}</p>`; return; }
+  const camaDe = new Map(S.camas.map(c => [c.cama_id, c]));
+  const entradas = data.filter(e => e.check_in === h && e.motivo_salida !== 'CAMBIO DE CAMA');
+  const salidas = data.filter(e => e.check_out === h && e.motivo_salida !== 'CAMBIO DE CAMA');
+  const fila = (e, tipo) => { const c = camaDe.get(e.cama_id) || {};
+    return `<li style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)">
+      <span class="etq" style="background:${tipo==='in'?'#DCFCE7':'#FDECEA'};color:${tipo==='in'?'#166534':'#A0281C'}">${tipo==='in'?'INGRESO':'SALIDA'}</span>
+      <span style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(e.nombres)}</b><br>
+      <small class="sub" style="margin:0">${esc(corto(c.hotel || ''))} · Hab. ${esc(c.numero || '')}-${esc(c.letra || '')}${tipo==='out' && e.motivo_salida ? ' · ' + esc(e.motivo_salida) : ''}</small></span></li>`; };
+  caja.innerHTML = `<h2>Movimientos de hoy</h2>
+    <p class="sub">${entradas.length} ingreso${entradas.length===1?'':'s'} · ${salidas.length} salida${salidas.length===1?'':'s'}</p>
+    ${entradas.length + salidas.length ? `<ul style="list-style:none;margin:0;padding:0">${entradas.map(e => fila(e,'in')).join('')}${salidas.map(e => fila(e,'out')).join('')}</ul>`
+      : '<p class="sub" style="margin:0">Todavía no hay movimientos registrados hoy.</p>'}`;
+}
+
+/* ----- Salidas en grupo (bajada a descanso) ----- */
+const SAL = { hotel:null, q:'', marcados:new Set() };
+async function vistaSalidas(msg = '', ok = false){
+  app.innerHTML = barra('salidas') + '<main><p class="cargando">Cargando…</p></main>'; enlazarBarra();
+  try { await cargarDatos(); } catch(e){ app.innerHTML = barra('salidas') + `<main><p class="aviso">${esc(mensajeError(e))}</p></main>`; enlazarBarra(); return; }
+  const hoteles = hotelesLista();
+  if (S.rol === 'recepcion') SAL.hotel = S.miHotel;
+  if (SAL.hotel !== 0 && !hoteles.find(h => h.id === SAL.hotel)) SAL.hotel = S.hotelSel ?? hoteles[0]?.id ?? 0;
+
+  app.innerHTML = barra('salidas') + `<main>
+    <h1>Salidas en grupo</h1>
+    <p class="sub">Marca a quienes bajan a descanso o terminan su contrato y registra su salida de una sola vez. Sus camas quedan libres.</p>
+    ${msg ? `<p class="aviso ${ok?'ok':''}" style="margin:0 0 14px">${esc(msg)}</p>` : ''}
+    <div class="herramientas">
+      ${S.rol === 'admin' ? `<select id="shotel" style="width:auto;flex:0 1 300px">
+        <option value="0" ${SAL.hotel===0?'selected':''}>Todos los hoteles</option>
+        ${hoteles.map(h => `<option value="${h.id}" ${h.id===SAL.hotel?'selected':''}>${esc(h.nombre)}</option>`).join('')}</select>` : ''}
+      <input type="search" id="sq" placeholder="Filtrar por nombre, DNI, turno o habitación" value="${esc(SAL.q)}">
+    </div>
+    <div class="tarjeta" style="padding:0;overflow:hidden">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--linea);background:#FAFBFD">
+        <label style="display:flex;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--tinta)">
+          <input type="checkbox" id="todos" style="width:20px;height:20px"> Marcar todos los de la lista</label>
+        <span id="cuenta" class="sub" style="margin:0"></span>
+      </div>
+      <ul id="lsal" style="list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto"></ul>
+    </div>
+    <form class="tarjeta" id="fsalg" style="margin-top:14px">
+      <div class="campos" style="align-items:end">
+        <div><label for="gf">Fecha de salida</label><input id="gf" type="date" required max="${hoy()}" value="${hoy()}"></div>
+        <div><label for="gm">Motivo</label><select id="gm">${opciones(MOTIVOS_SALIDA, MOTIVOS_SALIDA[0], false)}</select></div>
+        <div><button class="btn" id="gbtn" style="width:100%" disabled>Registrar salida</button></div>
+      </div>
+      <p class="sub" style="margin:10px 0 0;font-size:13px">La noche de la fecha de salida ya no se cuenta como pernocte.</p>
+    </form></main>`;
+  enlazarBarra();
+
+  const ocupadas = () => S.camas.filter(c => S.activas.has(c.cama_id) && (SAL.hotel === 0 || c.hotel_id === SAL.hotel))
+    .map(c => ({ c, e:S.activas.get(c.cama_id) }))
+    .filter(({c, e}) => { const t = SAL.q.trim().toUpperCase(); return !t ||
+      [e.dni, e.nombres, e.turno, c.numero, corto(c.hotel)].some(x => String(x || '').toUpperCase().includes(t)); });
+  const pintar = () => {
+    const l = ocupadas();
+    document.getElementById('lsal').innerHTML = l.length ? l.map(({c, e}) => `
+      <li><label style="display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linea);margin:0;cursor:pointer;
+        text-transform:none;letter-spacing:0;font-size:14px;color:var(--tinta);font-weight:400">
+        <input type="checkbox" data-est="${e.id}" ${SAL.marcados.has(e.id)?'checked':''} style="width:20px;height:20px;flex:0 0 20px">
+        <span style="flex:1;min-width:0"><b>${esc(e.nombres)}</b> <span class="mono" style="color:var(--suave)">${esc(e.dni)}</span><br>
+          <small style="color:var(--suave)">${esc(corto(c.hotel))} · Hab. ${esc(c.numero)}-${esc(c.letra)} · desde ${fecha(e.check_in)}</small></span>
+        ${e.turno ? `<span class="etq ${esc(e.turno.split(' ')[0])}">${esc(e.turno)}</span>` : ''}
+      </label></li>`).join('') : '<li class="sub" style="padding:20px 16px;margin:0">No hay personas alojadas que coincidan.</li>';
+    document.querySelectorAll('[data-est]').forEach(x => x.addEventListener('change', () => {
+      const id = +x.dataset.est; x.checked ? SAL.marcados.add(id) : SAL.marcados.delete(id); resumen(); }));
+    resumen();
+  };
+  const resumen = () => {
+    const n = SAL.marcados.size;
+    document.getElementById('cuenta').textContent = `${n} marcada${n===1?'':'s'} de ${ocupadas().length}`;
+    const b = document.getElementById('gbtn'); b.disabled = !n; b.textContent = n ? `Registrar salida de ${n} persona${n===1?'':'s'}` : 'Registrar salida';
+  };
+  document.getElementById('shotel')?.addEventListener('change', e => { SAL.hotel = +e.target.value; SAL.marcados.clear(); pintar(); });
+  document.getElementById('sq').addEventListener('input', e => { SAL.q = e.target.value; pintar(); });
+  document.getElementById('todos').addEventListener('change', e => {
+    ocupadas().forEach(({e:x}) => e.target.checked ? SAL.marcados.add(x.id) : SAL.marcados.delete(x.id)); pintar(); });
+  pintar();
+
+  document.getElementById('fsalg').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const ids = [...SAL.marcados], f = document.getElementById('gf').value, m = document.getElementById('gm').value;
+    const antes = ids.filter(id => { const e = [...S.activas.values()].find(x => x.id === id); return e && f < e.check_in; });
+    if (antes.length) return vistaSalidas(`${antes.length} de las personas marcadas ingresaron después de esa fecha. Revisa la fecha de salida.`);
+    if (!confirm(`¿Registrar la salida de ${ids.length} persona${ids.length===1?'':'s'} con fecha ${fecha(f)}?`)) return;
+    const b = document.getElementById('gbtn'); b.disabled = true; b.textContent = 'Registrando…';
+    let bien = 0; const fallas = [];
+    for (const id of ids){
+      const { error } = await sb.from('hosp_estadias').update({ estado:'cerrada', check_out:f, motivo_salida:m,
+        cerrado_por:S.user.id, cerrado_en:new Date().toISOString() }).eq('id', id).eq('estado','activa');
+      if (error) fallas.push(mensajeError(error)); else bien++;
+    }
+    SAL.marcados.clear();
+    vistaSalidas(fallas.length ? `Se registraron ${bien} salidas; ${fallas.length} no se pudieron: ${fallas[0]}` : `Listo: ${bien} salida${bien===1?'':'s'} registrada${bien===1?'':'s'}. Las camas quedaron libres.`, !fallas.length);
+  });
 }
 
 /* ---------- Excel ---------- */
@@ -934,6 +1187,8 @@ async function ruta(){
   const gestion = S.rol === 'admin' || S.rol === 'recepcion';
   if (r === 'mapa' && gestion) return vistaMapa();
   if (r === 'reporte' && gestion) return vistaReporte();
+  if (r === 'ingreso' && gestion) return vistaIngreso();
+  if (r === 'salidas' && gestion) return vistaSalidas();
   if (r === 'ajustes' && S.rol === 'admin') return vistaAjustes();
   if (r === 'clave') return vistaCambiarClave(S.dni || '', '', true);
   return vistaMi();
