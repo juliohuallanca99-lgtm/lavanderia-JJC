@@ -205,6 +205,7 @@ function mensajeError(err){
   if (m.includes('hosp_estadias_dni_activo')) return 'Esa persona ya tiene una cama asignada. Primero registra su salida o usa “Cambiar de cama”.';
   if (m.includes('hosp_estadias_cama_activa')) return 'Esa cama acaba de ser ocupada por otra persona. Actualiza el mapa.';
   if (m.includes('fuera de servicio')) return 'La cama está fuera de servicio.';
+  if (m.includes('row-level security') || m.includes('Sin permiso')) return 'Esa cama no es de tu hotel: no tienes permiso para modificarla.';
   if (m.includes('JWT') || m.includes('Invalid API key')) return 'La página no está bien configurada (anon key). Avísale a Administración.';
   return m;
 }
@@ -224,6 +225,7 @@ const S = { user:null, rol:null, miHotel:null, dni:null, nombre:'',
             camas:[], activas:new Map(), hotelSel:null, filtro:'todas', q:'' };
 
 const esAdmin = () => S.rol === 'admin';
+const puedeOperar = () => S.rol === 'admin' || S.rol === 'recepcion';   // recepción: solo camas de su hotel (lo controla la base)
 const hotelesLista = () => {
   const m = new Map();
   S.camas.forEach(c => { if(!m.has(c.hotel_id)) m.set(c.hotel_id, { id:c.hotel_id, nombre:c.hotel, orden:c.orden }); });
@@ -276,6 +278,7 @@ function barra(activo){
     <div class="marca"><b>Hospedajes CC0174</b><span>JJC Contratistas Generales</span></div>
     <nav class="menu">${enlaces.map(([r,t]) => `<a href="#/${r}" class="${activo===r?'activo':''}">${t}</a>`).join('')}</nav>
     <div class="quien">${esc(S.nombre)}<br>${rolTxt}</div>
+    <a class="volver-lav" href="#/clave">Cambiar contraseña</a>
     <button class="salir" id="salir">Salir</button>
   </header>`;
 }
@@ -316,23 +319,25 @@ function vistaLogin(msg = ''){
   });
 }
 
-function vistaCambiarClave(doc, msg = ''){
+function vistaCambiarClave(doc, msg = '', voluntario = false){
   app.innerHTML = `<main class="login"><div class="tarjeta">
-    <h1>Elige una contraseña nueva</h1>
-    <p class="sub">Tu contraseña todavía es tu número de documento. Cámbiala para que nadie más pueda entrar con tu cuenta.</p>
+    <h1>${voluntario ? 'Cambiar contraseña' : 'Elige una contraseña nueva'}</h1>
+    <p class="sub">${voluntario ? 'Sirve también para Boletas de Lavandería: es la misma cuenta.'
+      : 'Tu contraseña todavía es tu número de documento. Cámbiala para que nadie más pueda entrar con tu cuenta.'}</p>
     <form id="fclave">
       <div><label for="n1">Contraseña nueva</label><input id="n1" type="password" minlength="6" required autocomplete="new-password"></div>
       <div style="margin-top:12px"><label for="n2">Repítela</label><input id="n2" type="password" minlength="6" required autocomplete="new-password"></div>
       ${msg ? `<p class="aviso">${esc(msg)}</p>` : ''}
-      <div class="acciones"><button class="btn" style="width:100%">Guardar contraseña</button></div>
+      <div class="acciones"><button class="btn" style="width:100%">Guardar contraseña</button>
+        ${voluntario ? '<a class="btn sec" style="width:100%;text-align:center;text-decoration:none" href="javascript:history.back()">Cancelar</a>' : ''}</div>
     </form></div></main>`;
   document.getElementById('fclave').addEventListener('submit', async ev => {
     ev.preventDefault();
     const a = document.getElementById('n1').value, b = document.getElementById('n2').value;
-    if (a !== b) return vistaCambiarClave(doc, 'Las dos contraseñas no coinciden.');
-    if (a === doc) return vistaCambiarClave(doc, 'No puede ser tu número de documento.');
+    if (a !== b) return vistaCambiarClave(doc, 'Las dos contraseñas no coinciden.', voluntario);
+    if (doc && a === doc) return vistaCambiarClave(doc, 'No puede ser tu número de documento.', voluntario);
     const { error } = await sb.auth.updateUser({ password:a });
-    if (error) return vistaCambiarClave(doc, mensajeError(error));
+    if (error) return vistaCambiarClave(doc, mensajeError(error), voluntario);
     aviso('Contraseña actualizada');
     location.hash = (S.rol === 'trabajador') ? '#/mi' : '#/mapa'; ruta();
   });
@@ -468,15 +473,15 @@ async function abrirCama(id){
       <dt>Noches</dt><dd class="mono">${noches(e, e.check_in, hoy())} hasta hoy</dd>
       ${e.observaciones ? `<dt>Notas</dt><dd>${esc(e.observaciones)}</dd>` : ''}
     </dl>
-    ${esAdmin() ? `<div class="acciones">
+    ${puedeOperar() ? `<div class="acciones">
       <button class="btn" data-acc="salida">Registrar salida</button>
       <button class="btn sec" data-acc="cambio">Cambiar de cama</button>
       <button class="btn sec" data-acc="editar">Editar datos</button>
-      <button class="btn peligro" data-acc="anular">Anular registro</button></div>` : ''}`;
+      ${esAdmin() ? '<button class="btn peligro" data-acc="anular">Anular registro</button>' : ''}</div>` : ''}`;
   } else {
     const txt = { libre:'Cama libre', reservada:'Cama reservada', fuera:'Fuera de servicio' }[st];
     cuerpo = `<p><b>${txt}</b>${c.nota ? ` — ${esc(c.nota)}` : ''}</p>
-    ${esAdmin() ? `<div class="acciones">
+    ${puedeOperar() ? `<div class="acciones">
       ${st !== 'fuera' ? '<button class="btn" data-acc="asignar">Asignar persona</button>' : ''}
       ${st === 'libre' ? '<button class="btn sec" data-acc="reservar">Reservar</button>' : ''}
       ${st === 'reservada' ? '<button class="btn sec" data-acc="liberar">Quitar reserva</button>' : ''}
@@ -930,6 +935,7 @@ async function ruta(){
   if (r === 'mapa' && gestion) return vistaMapa();
   if (r === 'reporte' && gestion) return vistaReporte();
   if (r === 'ajustes' && S.rol === 'admin') return vistaAjustes();
+  if (r === 'clave') return vistaCambiarClave(S.dni || '', '', true);
   return vistaMi();
 }
 window.addEventListener('hashchange', ruta);
