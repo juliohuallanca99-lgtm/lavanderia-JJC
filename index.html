@@ -157,7 +157,7 @@
   .tj:nth-child(3) .icon-circle{background:#e8e2ff}
   .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;align-self:flex-start;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;margin-top:16px;position:relative;z-index:1}
   .cta::after{content:'›';font-size:21px;line-height:12px}
-  .cta.azul{background:#063d91}.cta.verde{background:#009c7e}.cta.morado{background:#4333a5}.cta.hosp{background:#0e5a47}
+  .cta.azul{background:#063d91}.cta.verde{background:#009c7e}.cta.morado{background:#4333a5}
   .buscador{
     display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #dbe3f0;
     border-radius:999px; padding:8px 9px 8px 20px; margin:26px auto 0; max-width:900px;
@@ -378,78 +378,6 @@
     .logo-hoja{height:36px}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none !important}}
-  /* ---------- Panel con menú lateral ---------- */
-  .oculto{position:absolute;left:-9999px}
-  .pnl{max-width:1380px;margin:24px auto 0;padding:22px;background:#F3F6FB;border-radius:26px;
-    box-shadow:0 24px 60px rgba(32,32,64,.08);display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-  .pnl-lado{flex:1 1 250px;max-width:280px;min-width:0;display:flex;flex-direction:column;gap:16px}
-  .pnl-marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);padding:4px 6px}
-  .pnl-marca b{display:block;font-size:17px}.pnl-marca small{display:block;font-size:12px;color:var(--texto)}
-  .pnl-logo{width:38px;height:38px;border-radius:10px;background:var(--sello);color:#fff;display:grid;place-items:center;
-    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px}
-  .pnl-quien{background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
-  .pnl-quien b{display:block;font-size:14.5px;line-height:1.25}.pnl-quien small{display:block;font-size:12.5px;color:var(--texto)}
-  .pnl-avatar{flex:0 0 44px;height:44px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:700}
-  .pnl-tit{margin:6px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--texto)}
-  .pnl-nav{display:flex;flex-direction:column;gap:3px}
-  .pnl-nav button,.pnl-nav a{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;
-    border-radius:14px;background:none;color:var(--tinta);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;
-    transition:background .15s}
-  .pnl-nav button:hover,.pnl-nav a:hover{background:#E6EBF4}
-  .pnl-nav button span{flex:1}
-  .pnl-nav em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--texto);min-width:24px;text-align:right}
-  .pnl-nav button.on{background:var(--tinta);color:#fff;font-weight:600}
-  .pnl-nav button.on em{background:#F59E0B;color:var(--tinta);border-radius:8px;padding:1px 8px}
-  .pnl-mod{border-top:1px solid #DCE3EE;padding-top:10px}
-  .pnl-serv > div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .pnl-serv button{border:2px solid var(--sv);background:#fff;color:var(--sv);border-radius:12px;min-height:44px;font:inherit;
-    font-weight:700;font-size:13px;cursor:pointer}
-  .pnl-serv button[aria-pressed=true]{background:var(--sv);color:#fff}
-  .pnl-alerta{background:var(--tinta);color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
-  .pnl-alerta b{font-size:16px}.pnl-alerta span{font-size:13px;color:#C9CDE6}
-  .pnl-alerta button{margin-top:6px;border:0;border-radius:10px;background:#fff;color:var(--tinta);font:inherit;font-weight:700;
-    font-size:13.5px;min-height:42px;cursor:pointer}
-  .pnl-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
-  .pnl-herr{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-  .pnl-herr input{height:46px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(32,32,64,.06);padding:0 14px;font:inherit}
-  .pnl-herr #buscar{flex:1 1 280px}
-  .pnl-fecha label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto);margin:0 0 4px 4px}
-  .pnl-herr .btn2{height:46px;border-radius:14px}
-  .pnl-cab{display:flex;gap:14px;align-items:center}
-  .pnl-cab h1{margin:0;font-size:30px}.pnl-cab .sub{margin:2px 0 0}
-  .pnl-ico{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center}
-  .pnl-acc{margin-top:0}
-  .pnl-acc .btn,.pnl-acc .btn2{border-radius:12px}
-  .pnl-excel{background:#166534!important;border-color:#166534!important;display:inline-flex;align-items:center;gap:8px}
-  .pnl-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-  .pnl-fila{width:100%;display:grid;grid-template-columns:44px minmax(180px,2.2fr) minmax(120px,1fr) minmax(140px,1.4fr) 70px minmax(130px,1.1fr) auto;
-    gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid transparent;border-radius:16px;padding:14px 16px;
-    font:inherit;color:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(32,32,64,.05);transition:border-color .15s,transform .15s}
-  .pnl-fila:hover{border-color:var(--tinta);transform:translateY(-1px)}
-  .pnl-fila.demora{box-shadow:inset 5px 0 0 #C8102E,0 4px 14px rgba(32,32,64,.05)}
-  .pnl-av{width:44px;height:44px;border-radius:50%;border:2px solid var(--sv);color:var(--sv);background:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-  .pnl-per b{display:block;font-size:15px;line-height:1.25}.pnl-per small{display:block;font-size:12.5px;font-weight:600}
-  .pnl-num{color:var(--sello);font-weight:600}
-  .pnl-hot{font-size:14px}.pnl-hot small,.pnl-pre small,.pnl-est small{display:block;font-size:12px;color:var(--texto)}
-  .pnl-pre b{font-size:18px}
-  .pnl-chip{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .pnl-est small.rojo{color:#A0281C;font-weight:700}
-  .pnl-abrir{background:var(--tinta);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px}
-  .pnl-vacio{background:#fff;border-radius:16px;padding:28px;color:var(--texto);text-align:center}
-  @media (max-width:900px){
-    .pnl{margin:0;border-radius:0;padding:16px}
-    .pnl-lado{max-width:none}
-    .pnl-nav:not(.pnl-mod){flex-direction:row;overflow-x:auto;padding-bottom:4px}
-    .pnl-nav:not(.pnl-mod) .pnl-tit{display:none}
-    .pnl-nav:not(.pnl-mod) button{width:auto;flex:0 0 auto;white-space:nowrap}
-    .pnl-lado,.pnl-main{min-width:0;flex-basis:100%}
-    .pnl-fila{grid-template-columns:44px 1fr auto;row-gap:6px;
-      grid-template-areas:"av per abrir" "av num num" "av hot hot" "av pre est"}
-    .pnl-av{grid-area:av;align-self:start}.pnl-per{grid-area:per}.pnl-abrir{grid-area:abrir;align-self:start}
-    .pnl-num{grid-area:num}.pnl-hot{grid-area:hot}
-    .pnl-pre{grid-area:pre;display:flex;gap:6px;align-items:baseline}
-    .pnl-est{grid-area:est;justify-self:end;text-align:right}
-  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -564,6 +492,10 @@ async function render(){
   app.className = '';
 
   if (r === '/') { if (sesion) await cargarPerfil(); return vistaPortal(); }
+  if (r === '/clave' && sesion) {
+    await cargarPerfil();
+    if (perfil.rol !== 'trabajador' && perfil.rol !== 'sin-perfil') return vistaClave();
+  }
   if (r === '/panel') return vistaPrivada();
   if (r === '/sin-perfil') return vistaSinPerfil();
   if (r === '/personal') return vistaPersonal();
@@ -751,12 +683,16 @@ function activarSalir(){
 
 function vistaClave(aviso, ok){
   const forzado = !perfil.clave_cambiada;
+  const esTrab  = perfil.rol === 'trabajador';
+  const volver  = esTrab ? '#/mis-boletas' : '#/panel';
   app.innerHTML = `
     <header class="cab">
-      ${forzado ? '' : `<a class="volver" href="#/mis-boletas">← Mis boletas</a>`}
+      ${forzado ? '' : `<a class="volver" href="${volver}">← Volver</a>`}
       <h1>${forzado ? 'Elige tu contraseña' : 'Cambiar mi contraseña'}</h1>
       <p class="sub">${forzado
-        ? 'Entraste con tu documento como contraseña. Antes de continuar, elige una que solo tú conozcas: así nadie más puede ver tus boletas.'
+        ? (esTrab
+          ? 'Entraste con tu documento como contraseña. Antes de continuar, elige una que solo tú conozcas: así nadie más puede ver tus boletas.'
+          : 'Entraste con la contraseña que te entregó Administración. Antes de continuar, elige una que solo tú conozcas: desde esta cuenta se firman pasos de las boletas, y cada firma queda a tu nombre.')
         : 'Elige una que solo tú conozcas. Mínimo 6 caracteres.'}</p>
     </header>
     <div class="marco" style="margin-top:24px;max-width:420px">
@@ -769,7 +705,7 @@ function vistaClave(aviso, ok){
       <button class="btn" id="guardarClave" style="width:100%;margin-top:18px">
         ${forzado ? 'Guardar y continuar' : 'Guardar'}</button>
       ${forzado ? `<p class="sub" style="font-size:13.5px;margin-top:14px">
-        Si la olvidas, Administración de obra puede devolverla a tu número de documento.</p>
+        Si la olvidas, Administración de obra puede restablecerla.</p>
         <div class="acciones" style="margin-top:8px">
           <button class="btn2" id="salirClave" style="width:100%">Salir</button>
         </div>` : ''}
@@ -798,8 +734,9 @@ function vistaClave(aviso, ok){
     if (forzado) {
       await sb.rpc('marcar_clave_cambiada');
       perfil.clave_cambiada = true;
-      ir('/mis-boletas');
-      if (ruta() === '/mis-boletas') render();
+      const destino = esTrab ? '/mis-boletas' : '/panel';
+      ir(destino);
+      if (ruta() === destino) render();
       return;
     }
     vistaClave(null, true);
@@ -831,7 +768,6 @@ function vistaPortal(){
   const icoShield = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>`;
   const icoClock = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
   const icoLeaf = `<svg viewBox="0 0 24 24" fill="none" stroke="#28e0b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 10-15Z"/><path d="M4 21c3-5 7-8 12-10"/></svg>`;
-  const icoCama = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>`;
   app.innerHTML = `
     <header class="topbar">
       <div class="topbar-in">
@@ -919,12 +855,6 @@ function vistaPortal(){
           <h2>Consultar mi ropa</h2>
           <p>Revisa el estado de tus prendas y conoce en qué etapa se encuentran.</p>
           <span class="cta verde">Consultar estado</span>
-        </a>
-        <a class="tj" href="hospedajes.html#/mi" data-sin-img>
-          <div class="icon-circle">${icoCama}</div>
-          <h2>Mi hospedaje</h2>
-          <p>Revisa en qué hotel, habitación y cama estás alojado, y tus noches del mes.</p>
-          <span class="cta hosp">Ver mi cama</span>
         </a>`}
         ${quien !== 'gestion' ? '' : `
         <a class="tj" href="#/panel" style="--img:url('gestion.jpg')">
@@ -933,13 +863,6 @@ function vistaPortal(){
           <p>Acceso para recepción, lavandería y personal autorizado.</p>
           <span class="cta morado">${quien === 'gestion' ? 'Ir a mi panel' : 'Ingresar'}</span>
         </a>`}
-        ${quien === 'gestion' && ['admin','ssgg','recepcion'].includes(perfil.rol) ? `
-        <a class="tj" href="hospedajes.html#/mapa" data-sin-img>
-          <div class="icon-circle">${icoCama}</div>
-          <h2>Hospedajes</h2>
-          <p>Hoteles, habitaciones y camas: quién está alojado y las noches de pernocte.</p>
-          <span class="cta hosp">Ver mapa de camas</span>
-        </a>` : ''}
       </div>
 
 
@@ -1716,6 +1639,7 @@ async function vistaPrivada(){
   await cargarPerfil();
   if (perfil.rol === 'sin-perfil') return vistaSinPerfil();
   if (perfil.rol === 'trabajador') return vistaOtroRol();
+  if (!perfil.clave_cambiada) return vistaClave();
   if (!filtro) filtro = filtrosDeRol()[0][0];
   if (abierta) return vistaDetalle();
   return vistaPanel();
@@ -1754,13 +1678,9 @@ function vistaLogin(aviso, correo=''){
     const btn = document.getElementById('entrar');
     const em = document.getElementById('em').value.trim();
     btn.disabled = true; btn.textContent = 'Ingresando…';
-    // Al entrar se abre el inicio, para que cada quien elija a dónde ir
-    // (Gestión de lavandería, Hospedajes…) en vez de saltar directo al panel.
-    const anterior = location.hash;
-    history.replaceState(null, '', '#/');
     const { error } = await sb.auth.signInWithPassword({
       email: em, password: document.getElementById('pw').value });
-    if (error) { history.replaceState(null, '', anterior || '#/panel'); vistaLogin('Usuario o contraseña incorrectos.', em); }
+    if (error) vistaLogin('Usuario o contraseña incorrectos.', em);
   };
   document.getElementById('entrar').addEventListener('click', go);
   document.getElementById('pw').addEventListener('keydown', e => e.key === 'Enter' && go());
@@ -1773,210 +1693,97 @@ function ambito(){
   return 'todos los hoteles';
 }
 
-/* ---------- Panel de gestión (diseño D: menú lateral) ---------- */
-const INFO_ETAPA = {
-  registrada: { color:'#B45309', fondo:'#FEF3C7', txt:'Bolsas que el trabajador registró y la recepción del hotel todavía no confirma.',
-    ico:'<path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/>' },
-  verificada: { color:'#1D4ED8', fondo:'#DBEAFE', txt:'Recepción ya las verificó. La lavandería debe recogerlas, contar las prendas y pesarlas.',
-    ico:'<path d="M6 8h12l2 13H4L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>' },
-  recogida:   { color:'#6D28D9', fondo:'#EDE9FE', txt:'La ropa está en la lavandería.',
-    ico:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/>' },
-  entregada:  { color:'#0F766E', fondo:'#CCFBF1', txt:'La lavandería la devolvió limpia al hotel. Falta entregarla al trabajador.',
-    ico:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>' },
-  recibida:   { color:'#166534', fondo:'#DCFCE7', txt:'El trabajador ya recibió su ropa y firmó la entrega.',
-    ico:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>' },
-  anulada:    { color:'#5B6478', fondo:'#ECEEF2', txt:'Boletas anuladas por un error de registro. Se guardan como respaldo.',
-    ico:'<circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/>' },
-  todas:      { color:'#202040', fondo:'#E6E8F0', txt:'Todas las boletas que te corresponden en el período elegido.',
-    ico:'<path d="M4 6h16M4 12h16M4 18h10"/>' }
-};
-const ABIERTAS = ['registrada','verificada','recogida','entregada'];
-const svgIco = (p, color='currentColor', t=20) =>
-  `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const diasDesde = iso => iso ? Math.max(0, Math.floor((Date.now() - new Date(iso.slice(0,10) + 'T00:00:00')) / 864e5)) : 0;
-const iniciales = n => String(n || '').trim().split(/\s+/).slice(0,2).map(x => x[0] || '').join('').toUpperCase();
-let busquedaPanel = '', soloDemoradas = false, servicioPanel = '';
+async function vistaPanel(){
+  app.innerHTML = `
+    <header class="barra">
+      <div><h1>${perfil.rol === 'recepcion' ? 'Boletas del hotel'
+        : perfil.rol === 'ssgg' ? 'Todas las boletas' : 'Boletas de lavandería'}</h1>
+      <p class="sub">${esc(perfil.nombre)} · ${ambito()}</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${perfil.gestiona_padron ? `<a class="btn2" href="#/personal">Personal</a>` : ''}
+        <a class="btn2" href="#/clave">Cambiar contraseña</a>
+        <button class="btn2" id="salir">Salir</button>
+      </div>
+    </header>
+    <div class="filtros">
+      ${filtrosDeRol().map(([v,t]) =>
+        `<button data-fil="${v}" aria-pressed="${filtro===v}">${t}</button>`).join('')}
+    </div>
+    <div class="fechas">
+      <div><label for="desde">Desde</label><input id="desde" type="date" value="${desde}"></div>
+      <div><label for="hasta">Hasta</label><input id="hasta" type="date" value="${hasta}"></div>
+      <button class="btn2" id="aplicar">Aplicar</button>
+      ${desde||hasta?`<button class="btn2" id="limpiar">Quitar fechas</button>`:''}
+    </div>
+    <div class="acciones" id="zona-zip"></div>
+    <p class="cargando" id="cargando">Cargando boletas…</p>`;
 
-// Consulta base respetando lo que cada rol puede ver
-function consultaBoletas(sel = '*', opts){
-  let q = sb.from('boletas').select(sel, opts);
+  document.getElementById('salir').addEventListener('click', () => sb.auth.signOut());
+  app.querySelectorAll('[data-fil]').forEach(b =>
+    b.addEventListener('click', () => { filtro = b.dataset.fil; vistaPanel(); }));
+  document.getElementById('aplicar').addEventListener('click', () => {
+    desde = document.getElementById('desde').value;
+    hasta = document.getElementById('hasta').value;
+    vistaPanel();
+  });
+  document.getElementById('limpiar')?.addEventListener('click', () => {
+    desde = ''; hasta = ''; vistaPanel();
+  });
+
+  let q = sb.from('boletas').select('*').order('numero',{ascending:false}).limit(300);
+  if (filtro !== 'todas') q = q.eq('estado', filtro);
   if (perfil.rol === 'recepcion' && perfil.hospedaje) q = q.eq('hospedaje', perfil.hospedaje);
   if (perfil.rol === 'lavanderia' && perfil.ruc) q = q.eq('ruc', perfil.ruc);
-  if (servicioPanel) q = q.eq('servicio', servicioPanel);
+  if (perfil.rol === 'lavanderia' && filtro === 'todas') q = q.neq('estado','registrada');
   if (desde) q = q.gte('fecha', desde);
   if (hasta) q = q.lte('fecha', hasta);
-  return q;
-}
-function filtroEstado(q, f){
-  if (f === 'todas') return perfil.rol === 'lavanderia' ? q.neq('estado','registrada') : q;
-  return q.eq('estado', f);
-}
-
-async function vistaPanel(){
-  app.className = 'ancho';
-  const filtros = filtrosDeRol();
-  const etq = (filtros.find(([v]) => v === filtro) || [, 'Boletas'])[1];
-  const info = INFO_ETAPA[filtro] || INFO_ETAPA.todas;
-  const verHosp = ['admin','ssgg','recepcion'].includes(perfil.rol);
-  const rolTxt = { admin:'Administración', ssgg:'SSGG', recepcion:'Recepción', lavanderia:'Lavandería' }[perfil.rol] || '';
-
-  app.innerHTML = `
-  <div class="pnl">
-    <aside class="pnl-lado">
-      <a class="pnl-marca" href="#/">
-        <span class="pnl-logo">JJC</span>
-        <span><b>Lavandería</b><small class="mono">CC0174</small></span>
-      </a>
-      <div class="pnl-quien">
-        <span class="pnl-avatar">${esc(iniciales(perfil.nombre))}</span>
-        <span><b>${esc(perfil.nombre)}</b><small>${rolTxt} · ${ambito()}</small></span>
-      </div>
-
-      <nav aria-label="Etapas" class="pnl-nav">
-        <p class="pnl-tit">Etapa de la boleta</p>
-        ${filtros.map(([v,t]) => { const i = INFO_ETAPA[v] || INFO_ETAPA.todas; const on = v === filtro && !soloDemoradas;
-          return `<button data-fil="${v}" aria-pressed="${on}" class="${on?'on':''}">
-            ${svgIco(i.ico, on ? '#fff' : i.color)}<span>${t}</span><em data-cuenta="${v}">·</em></button>`; }).join('')}
-      </nav>
-
-      <div class="pnl-serv">
-        <p class="pnl-tit">Servicio</p>
-        <div>
-          ${SERVICIOS.map(s => `<button data-serv="${s.id}" aria-pressed="${servicioPanel===s.id}"
-             style="--sv:${s.color}">${s.id === 'TSF3' ? 'TSF3 · azul' : 'Bateas · verde'}</button>`).join('')}
-        </div>
-      </div>
-
-      <nav aria-label="Otros módulos" class="pnl-nav pnl-mod">
-        <a href="#/">${svgIco('<path d="M3 11l9-7 9 7v9H3z"/>', '#202040')}Inicio</a>
-        ${verHosp ? `<a href="hospedajes.html#/mapa">${svgIco('<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>', '#0E5A47')}Hospedajes</a>` : ''}
-        ${perfil.gestiona_padron ? `<a href="#/personal">${svgIco('<circle cx="9" cy="8" r="3"/><path d="M3 20c.7-3 3-4.5 6-4.5s5.3 1.5 6 4.5M16 4a3 3 0 0 1 0 6M21 20c-.4-2-1.5-3.4-3-4"/>', '#202040')}Personal</a>` : ''}
-        <button id="salir">${svgIco('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>', '#5B6478')}Salir</button>
-      </nav>
-
-      <div class="pnl-alerta" id="alerta" hidden>
-        ${svgIco('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '#F59E0B', 22)}
-        <b id="alertaTit"></b>
-        <span>Llevan más de 7 días desde que se registraron y aún no se entregan.</span>
-        <button id="verDemoradas">${soloDemoradas ? 'Volver a la etapa' : 'Ver demoradas'}</button>
-      </div>
-    </aside>
-
-    <section class="pnl-main">
-      <div class="pnl-herr">
-        <label for="buscar" class="oculto">Buscar</label>
-        <input id="buscar" type="search" placeholder="Buscar por nombre, DNI o Nº de boleta" value="${esc(busquedaPanel)}">
-        <div class="pnl-fecha"><label for="desde">Desde</label><input id="desde" type="date" value="${desde}"></div>
-        <div class="pnl-fecha"><label for="hasta">Hasta</label><input id="hasta" type="date" value="${hasta}"></div>
-        <button class="btn2" id="aplicar">Aplicar</button>
-        ${desde||hasta?`<button class="btn2" id="limpiar">Quitar fechas</button>`:''}
-      </div>
-
-      <header class="pnl-cab">
-        <span class="pnl-ico" style="background:${soloDemoradas ? '#FDECEA' : info.fondo}">${svgIco(soloDemoradas ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' : info.ico, soloDemoradas ? '#A0281C' : info.color, 24)}</span>
-        <div>
-          <h1>${soloDemoradas ? 'Boletas demoradas' : esc(etq)}</h1>
-          <p class="sub">${soloDemoradas ? 'Más de 7 días desde su registro y todavía sin entregar al trabajador.' : info.txt}</p>
-        </div>
-      </header>
-
-      <div class="acciones pnl-acc" id="zona-zip"></div>
-      <p class="cargando" id="cargando">Cargando boletas…</p>
-    </section>
-  </div>`;
-
-  // Eventos
-  document.getElementById('salir').addEventListener('click', () => sb.auth.signOut());
-  app.querySelectorAll('[data-fil]').forEach(b => b.addEventListener('click', () => {
-    filtro = b.dataset.fil; soloDemoradas = false; vistaPanel(); }));
-  app.querySelectorAll('[data-serv]').forEach(b => b.addEventListener('click', () => {
-    servicioPanel = servicioPanel === b.dataset.serv ? '' : b.dataset.serv; vistaPanel(); }));
-  document.getElementById('aplicar').addEventListener('click', () => {
-    desde = document.getElementById('desde').value; hasta = document.getElementById('hasta').value; vistaPanel(); });
-  document.getElementById('limpiar')?.addEventListener('click', () => { desde = ''; hasta = ''; vistaPanel(); });
-  document.getElementById('verDemoradas').addEventListener('click', () => { soloDemoradas = !soloDemoradas; vistaPanel(); });
-  document.getElementById('buscar').addEventListener('input', e => { busquedaPanel = e.target.value; pintarLista(); });
-
-  // Cantidades por etapa y demoradas (en paralelo, no bloquean la lista)
-  const hace7 = new Date(Date.now() - 7*864e5);   // fecha local, igual que el cálculo de días de cada fila
-  const limite = `${hace7.getFullYear()}-${String(hace7.getMonth()+1).padStart(2,'0')}-${String(hace7.getDate()).padStart(2,'0')}`;
-  Promise.all([
-    ...filtros.map(([v]) => filtroEstado(consultaBoletas('id', { count:'exact', head:true }), v)
-      .then(r => [v, r.count])),
-    consultaBoletas('id', { count:'exact', head:true }).in('estado', ABIERTAS).lt('fecha', limite).then(r => ['_demora', r.count])
-  ]).then(res => res.forEach(([v, n]) => {
-    if (v === '_demora') {
-      const al = document.getElementById('alerta');
-      if (al && (n > 0 || soloDemoradas)) { al.hidden = false;
-        document.getElementById('alertaTit').textContent = `${n ?? 0} boleta${n === 1 ? '' : 's'} demorada${n === 1 ? '' : 's'}`; }
-      return;
-    }
-    const el = app.querySelector(`[data-cuenta="${v}"]`); if (el) el.textContent = n ?? '–';
-  })).catch(() => {});
-
-  // Lista
-  let q = soloDemoradas
-    ? consultaBoletas().in('estado', ABIERTAS).lt('fecha', limite).order('fecha', { ascending:true })
-    : filtroEstado(consultaBoletas(), filtro).order('numero', { ascending:false });
-  const { data, error } = await q.limit(300);
+  const { data, error } = await q;
   boletas = data || [];
+
   const c = document.getElementById('cargando');
-  if (!c) return;
   if (error) { c.outerHTML = `<p class="aviso">No se pudo consultar: ${esc(error.message)}</p>`; return; }
+  if (!boletas.length) {
+    c.outerHTML = `<p class="marco" style="margin-top:32px;color:var(--texto)">
+      No hay boletas en esta vista. ${perfil.rol === 'recepcion'
+        ? 'Aparecerán aquí en cuanto el personal del hotel registre su ropa.'
+        : perfil.rol === 'ssgg' ? 'Prueba quitando el filtro de fechas.'
+        : 'Aparecerán en cuanto recepción dé el visto bueno.'}</p>`;
+    return;
+  }
 
   const cerradas = boletas.filter(x => x.estado === 'recibida');
   const zona = document.getElementById('zona-zip');
-  if (zona && boletas.length) {
+  if (zona) {
     zona.innerHTML = `
-      <button class="btn pnl-excel" id="excel">${svgIco('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', '#fff', 18)} Excel (${boletas.length})</button>
       ${cerradas.length ? `
-        <button class="btn2" id="unido">PDF de ${cerradas.length} entregada${cerradas.length===1?'':'s'}</button>
-        <button class="btn2" id="zip">Descargar en ZIP</button>` : ''}`;
+        <button class="btn" id="unido">Descargar ${cerradas.length} en un solo PDF</button>
+        <button class="btn2" id="zip">Descargar en ZIP</button>` : ''}
+      <button class="btn2" id="excel">Reporte en Excel (${boletas.length})</button>`;
     document.getElementById('unido')?.addEventListener('click', () => descargarUnido(cerradas));
     document.getElementById('zip')?.addEventListener('click', () => descargarZIP(cerradas));
     document.getElementById('excel').addEventListener('click', () => exportarExcel(boletas));
   }
-  c.outerHTML = '<div id="listaPanel"></div>';
-  pintarLista();
-}
 
-function pintarLista(){
-  const caja = document.getElementById('listaPanel'); if (!caja) return;
-  const t = busquedaPanel.trim().toUpperCase();
-  const lista = !t ? boletas : boletas.filter(b =>
-    [b.nombres, b.dni, numBoleta(b), b.hospedaje].some(x => String(x || '').toUpperCase().includes(t)));
-  if (!lista.length) {
-    caja.innerHTML = `<p class="pnl-vacio">${t ? `Ninguna boleta coincide con “${esc(busquedaPanel)}”.`
-      : perfil.rol === 'recepcion' ? 'No hay boletas en esta etapa. Aparecerán aquí en cuanto el personal del hotel registre su ropa.'
-      : 'No hay boletas en esta etapa para el período elegido.'}</p>`;
-    return;
-  }
-  caja.innerHTML = `<ul class="pnl-lista">${lista.map(b => {
-    const sv = servicioDe(b.servicio);
-    const enCurso = ABIERTAS.includes(b.estado);
-    const d = diasDesde(b.fecha);
-    const demora = enCurso && d > 7;
-    const i = INFO_ETAPA[b.estado] || INFO_ETAPA.todas;
-    return `<li><button class="pnl-fila${demora ? ' demora' : ''}" data-id="${b.id}">
-      <span class="pnl-av" style="--sv:${sv?.color || '#5B6478'}">${esc(iniciales(b.nombres))}</span>
-      <span class="pnl-per"><b>${esc(b.nombres)}</b>
-        <small style="color:${sv?.color || 'var(--texto)'}">${sv ? esc(sv.nombre) : 'DNI ' + esc(b.dni || '')}</small></span>
-      <span class="pnl-num mono">Nº ${numBoleta(b)}</span>
-      <span class="pnl-hot">${esc(b.hospedaje)}${b.habitacion ? ` · Hab. ${esc(b.habitacion)}` : ''}<small>${fecha(b.fecha)}</small></span>
-      <span class="pnl-pre"><b>${b.total_prendas ?? '—'}</b><small>prendas</small></span>
-      <span class="pnl-est">
-        <span class="pnl-chip" style="background:${i.fondo};color:${i.color}">${textoEstado(b.estado)}</span>
-        ${enCurso ? `<small class="${demora ? 'rojo' : ''}">${d === 0 ? 'Hoy' : d === 1 ? 'Hace 1 día' : `Hace ${d} días`}</small>` : ''}
-      </span>
-      <span class="pnl-abrir">Abrir</span>
-    </button></li>`; }).join('')}</ul>`;
-  caja.querySelectorAll('[data-id]').forEach(el =>
+  c.outerHTML = `<ul class="lista">${boletas.map(b => `
+    <li><button class="tarjeta" data-id="${b.id}">
+      <div class="lin1">
+        <span class="numero mono" style="font-size:19px">Nº ${numBoleta(b)}</span>
+        <span class="estado ${claseEstado(b.estado)}">${textoEstado(b.estado)}</span>
+      </div>
+      <p style="font-weight:600;margin:8px 0 0">${esc(b.nombres)}</p>
+      <p style="color:var(--texto);font-size:15px;margin:2px 0 0">${esc(b.hospedaje)}${
+        b.habitacion?` — Hab. ${esc(b.habitacion)}`:''} · ${fecha(b.fecha)} · ${b.total_prendas} prendas</p>
+      ${b.servicio ? `<p style="font-size:14px;margin:4px 0 0;color:${
+        servicioDe(b.servicio)?.color || 'var(--texto)'};font-weight:700">${
+        esc(servicioNombre(b.servicio))}</p>` : ''}
+    </button></li>`).join('')}</ul>`;
+
+  app.querySelectorAll('[data-id]').forEach(el =>
     el.addEventListener('click', () => {
       abierta = boletas.find(x => x.id === el.dataset.id);
       valida = { kilos: abierta.total_kilos ?? '', obs: abierta.obs_lavanderia ?? '',
                  entrega: abierta.obs_entrega ?? '', recibida: abierta.obs_recibida ?? '' };
       detalle = [];
-      app.className = '';
       vistaDetalle(); window.scrollTo({top:0});
     }));
 }
@@ -2139,7 +1946,6 @@ async function descargarZIP(lista){
 
 /* ---------- Detalle y aprobaciones ---------- */
 async function vistaDetalle(aviso){
-  app.className = '';
   if (!detalle.length) {
     app.innerHTML = `<p class="cargando">Cargando boleta…</p>`;
     const { data } = await sb.from('boleta_items').select('*').eq('boleta_id', abierta.id).order('orden');
