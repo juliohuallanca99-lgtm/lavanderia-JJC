@@ -26,6 +26,7 @@
   }
   main{max-width:760px; margin:0 auto; padding:32px 20px 64px}
   main.ancho{max-width:none; padding:0 0 64px}
+  main.panel{max-width:1320px; padding:22px 18px 64px}
   main.ancho > .cuerpo{max-width:760px; margin:0 auto; padding:0 20px}
   h1{font-size:30px; line-height:1.15; margin:8px 0 0}
   h2{font-size:19px; margin:0}
@@ -395,6 +396,61 @@
     .logo-hoja{height:36px}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+  /* ---------- Panel D: menu lateral ---------- */
+  .pnl{display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start}
+  .pnl-lado{flex:1 1 250px; max-width:282px; min-width:0; display:flex;
+            flex-direction:column; gap:13px; position:sticky; top:16px}
+  .pnl-main{flex:1 1 560px; min-width:0}
+  .lat-marca{display:flex; align-items:center; gap:11px; padding:2px 4px;
+             text-decoration:none; color:var(--tinta)}
+  .lat-marca b{display:block; font-size:16px; line-height:1.2}
+  .lat-marca small{display:block; font-size:12px; color:var(--texto)}
+  .lat-logo{width:38px; height:38px; border-radius:11px; background:var(--sello);
+            color:#fff; display:grid; place-items:center; font-weight:700; font-size:12px}
+  .lat-quien{background:#fff; border:1px solid var(--linea); border-radius:16px;
+             padding:13px; display:flex; gap:11px; align-items:center}
+  .lat-av{flex:0 0 42px; height:42px; border-radius:50%; background:var(--tinta);
+          color:#fff; display:grid; place-items:center; font-weight:700; font-size:15px}
+  .lat-quien b{display:block; font-size:14px; line-height:1.25}
+  .lat-quien small{display:block; font-size:12.5px; color:var(--texto); margin-top:2px}
+  .lat-tit{margin:8px 10px 2px; font-size:11px; font-weight:800; letter-spacing:.09em;
+           text-transform:uppercase; color:var(--texto)}
+  .lat-nav{display:flex; flex-direction:column; gap:3px}
+  .lat-nav a,.lat-nav button{display:flex; align-items:center; gap:10px; width:100%;
+    min-height:46px; padding:9px 12px; border:0; border-radius:13px; background:none;
+    color:var(--tinta); font:inherit; font-size:15px; font-weight:600; text-align:left;
+    text-decoration:none; cursor:pointer}
+  .lat-nav a:hover,.lat-nav button:hover{background:#E9EDF6}
+  .lat-nav button[aria-pressed="true"]{background:var(--tinta); color:#fff}
+  .lat-cuenta{margin-left:auto; font-size:13px; font-weight:800; background:#E9EDF6;
+    color:var(--tinta); border-radius:999px; padding:2px 9px; min-width:26px; text-align:center}
+  .lat-nav button[aria-pressed="true"] .lat-cuenta{background:rgba(255,255,255,.22); color:#fff}
+  .lat-sv{display:flex; gap:7px; flex-wrap:wrap; padding:0 4px}
+  .lat-sv button{flex:1 1 0; min-width:74px; min-height:42px; border-radius:12px;
+    border:2px solid var(--linea); background:#fff; font:inherit; font-size:13.5px;
+    font-weight:700; color:var(--texto); cursor:pointer; padding:4px 6px}
+  .lat-sv button[aria-pressed="true"]{background:var(--tinta); color:#fff; border-color:transparent}
+  .lat-alerta{background:#FEF3E2; border:1px solid #F3D9A8; border-radius:14px;
+    padding:12px 13px; font-size:13.5px; color:#7A4B07; line-height:1.4}
+  .lat-alerta b{display:block; font-size:14.5px; color:var(--ambar)}
+  .lat-alerta button{margin-top:8px; width:100%; min-height:40px; border:0;
+    border-radius:11px; background:var(--ambar); color:#fff; font:inherit;
+    font-weight:700; cursor:pointer}
+  .pnl-head h1{margin:0; font-size:27px; line-height:1.15}
+  .pnl-head p{margin:5px 0 0; color:var(--texto); font-size:15px}
+  .pnl-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:16px 0 6px}
+  .pnl-tools .campo{flex:1 1 220px; min-width:0}
+  .pnl-tools .campo input{width:100%}
+  .etq-tarde{display:inline-block; margin-left:8px; background:#FBE4E4; color:#A61B1B;
+    border-radius:999px; padding:1px 9px; font-size:12.5px; font-weight:800;
+    vertical-align:middle}
+  @media (max-width:860px){
+    .pnl-lado{position:static; max-width:none; flex-basis:100%}
+    .pnl-main{flex-basis:100%}
+    .lat-nav{flex-direction:row; flex-wrap:wrap}
+    .lat-nav a,.lat-nav button{width:auto; flex:1 1 150px}
+  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -488,7 +544,8 @@ let temporizadorDni = null;
 let extras = [];
 let form = null, items = null, emitida = null, sesion = null, perfil = null,
     filtro = '', boletas = [], abierta = null, detalle = [], valida = null,
-    dniPrefill = '', desde = '', hasta = '';
+    dniPrefill = '', desde = '', hasta = '',
+    servicioFiltro = '', busca = '', soloDemoradas = false;
 
 const resetForm = () => {
   form = { fecha:hoy(), empresa:'JJC CONTRATISTAS GENERALES S.A.', nombres:'', dni:'',
@@ -504,6 +561,7 @@ resetForm();
 window.addEventListener('hashchange', render);
 sb.auth.onAuthStateChange((_e, s) => {
   sesion = s; perfil = null; filtro = ''; emitida = null; abierta = null; detalle = [];
+  servicioFiltro = ''; busca = ''; soloDemoradas = false;
   resetForm(); render();
 });
 
@@ -938,7 +996,13 @@ function vistaPortal(){
           <div class="icon-circle">${icoUser}</div>
           <h2>Gestión de lavandería</h2>
           <p>Acceso para recepción, lavandería y personal autorizado.</p>
-          <span class="cta morado">${quien === 'gestion' ? 'Ir a mi panel' : 'Ingresar'}</span>
+          <span class="cta morado">Ir a mi panel</span>
+        </a>
+        <a class="tj" href="hospedajes.html" style="--img:url('gestion.jpg')">
+          <div class="icon-circle">${icoPin}</div>
+          <h2>Hospedajes</h2>
+          <p>Camas, pernocte y control de noche del personal en los hoteles.</p>
+          <span class="cta verde">Ir a hospedajes</span>
         </a>`}
       </div>
 
@@ -1758,6 +1822,7 @@ function vistaLogin(aviso, correo=''){
     const { error } = await sb.auth.signInWithPassword({
       email: em, password: document.getElementById('pw').value });
     if (error) vistaLogin('Usuario o contraseña incorrectos.', em);
+    else ir('/');
   };
   document.getElementById('entrar').addEventListener('click', go);
   document.getElementById('pw').addEventListener('keydown', e => e.key === 'Enter' && go());
@@ -1771,33 +1836,102 @@ function ambito(){
 }
 
 async function vistaPanel(){
+  app.className = 'panel';
+
+  const fs = filtrosDeRol();
+  const sv = servicioDe(servicioFiltro);
+
+  // --- consulta base: ambito del rol + servicio + fechas (sin la etapa) ---
+  const base = (sel, opts) => {
+    let q = sb.from('boletas').select(sel, opts);
+    if (perfil.rol === 'recepcion' && perfil.hospedaje) q = q.eq('hospedaje', perfil.hospedaje);
+    if (perfil.rol === 'lavanderia' && perfil.ruc)      q = q.eq('ruc', perfil.ruc);
+    if (servicioFiltro) q = q.eq('servicio', servicioFiltro);
+    if (desde) q = q.gte('fecha', desde);
+    if (hasta) q = q.lte('fecha', hasta);
+    return q;
+  };
+  const porEtapa = (q, v) => {
+    if (v !== 'todas') return q.eq('estado', v);
+    if (perfil.rol === 'lavanderia') return q.neq('estado', 'registrada');
+    return q;
+  };
+
+  const iniciales = (perfil.nombre || '?').trim().split(/\s+/)
+    .slice(0, 2).map(x => x[0] || '').join('').toUpperCase();
+
+  // --- armazon: se pinta de una vez para que el menu no parpadee ---
   app.innerHTML = `
-    <header class="barra">
-      <div><h1>${perfil.rol === 'recepcion' ? 'Boletas del hotel'
-        : perfil.rol === 'ssgg' ? 'Todas las boletas' : 'Boletas de lavandería'}</h1>
-      <p class="sub">${esc(perfil.nombre)} · ${ambito()}</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        ${perfil.gestiona_padron ? `<a class="btn2" href="#/personal">Personal</a>` : ''}
-        <a class="btn2" href="#/clave">Cambiar contraseña</a>
-        <button class="btn2" id="salir">Salir</button>
-      </div>
-    </header>
-    <div class="filtros">
-      ${filtrosDeRol().map(([v,t]) =>
-        `<button data-fil="${v}" aria-pressed="${filtro===v}">${t}</button>`).join('')}
-    </div>
-    <div class="fechas">
-      <div><label for="desde">Desde</label><input id="desde" type="date" value="${desde}"></div>
-      <div><label for="hasta">Hasta</label><input id="hasta" type="date" value="${hasta}"></div>
-      <button class="btn2" id="aplicar">Aplicar</button>
-      ${desde||hasta?`<button class="btn2" id="limpiar">Quitar fechas</button>`:''}
-    </div>
-    <div class="acciones" id="zona-zip"></div>
-    <p class="cargando" id="cargando">Cargando boletas…</p>`;
+    <div class="pnl">
+      <aside class="pnl-lado">
+        <a class="lat-marca" href="#/">
+          <span class="lat-logo">JJC</span>
+          <span><b>Boletas de lavandería</b><small>Proyecto CC0174</small></span>
+        </a>
+
+        <div class="lat-quien">
+          <span class="lat-av">${esc(iniciales)}</span>
+          <span><b>${esc(perfil.nombre)}</b><small>${ambito()}</small></span>
+        </div>
+
+        <p class="lat-tit">Etapas</p>
+        <nav class="lat-nav" id="etapas">
+          ${fs.map(([v, t]) => `
+            <button data-fil="${v}" aria-pressed="${filtro === v && !soloDemoradas}">
+              <span>${t}</span><span class="lat-cuenta" data-cuenta="${v}">·</span>
+            </button>`).join('')}
+        </nav>
+
+        <p class="lat-tit">Servicio</p>
+        <div class="lat-sv" id="servicios">
+          <button data-sv="" aria-pressed="${!servicioFiltro}">Todos</button>
+          ${SERVICIOS.map(x => `
+            <button data-sv="${x.id}" aria-pressed="${servicioFiltro === x.id}"
+              style="${servicioFiltro === x.id ? 'background:' + x.color : ''}">${x.id}</button>`).join('')}
+        </div>
+
+        <div id="zona-tarde"></div>
+
+        <p class="lat-tit">Ir a</p>
+        <nav class="lat-nav">
+          <a href="#/">Inicio</a>
+          <a href="hospedajes.html">Hospedajes</a>
+          ${perfil.gestiona_padron ? `<a href="#/personal">Personal</a>` : ''}
+          <a href="#/clave">Cambiar contraseña</a>
+          <button id="salir">Salir</button>
+        </nav>
+      </aside>
+
+      <section class="pnl-main">
+        <div class="pnl-head">
+          <h1 id="pnl-tit">Cargando…</h1>
+          <p id="pnl-exp"></p>
+        </div>
+
+        <div class="pnl-tools">
+          <div class="campo"><label for="busca">Buscar</label>
+            <input id="busca" type="search" placeholder="Nombre, DNI, Nº de boleta u hotel"
+                   value="${esc(busca)}"></div>
+          <div class="campo"><label for="desde">Desde</label>
+            <input id="desde" type="date" value="${desde}"></div>
+          <div class="campo"><label for="hasta">Hasta</label>
+            <input id="hasta" type="date" value="${hasta}"></div>
+          <button class="btn2" id="aplicar">Aplicar</button>
+          ${desde || hasta ? `<button class="btn2" id="limpiar">Quitar fechas</button>` : ''}
+        </div>
+
+        <div class="acciones" id="zona-zip"></div>
+        <p class="cargando" id="cargando">Cargando boletas…</p>
+      </section>
+    </div>`;
 
   document.getElementById('salir').addEventListener('click', () => sb.auth.signOut());
   app.querySelectorAll('[data-fil]').forEach(b =>
-    b.addEventListener('click', () => { filtro = b.dataset.fil; vistaPanel(); }));
+    b.addEventListener('click', () => {
+      filtro = b.dataset.fil; soloDemoradas = false; vistaPanel();
+    }));
+  app.querySelectorAll('[data-sv]').forEach(b =>
+    b.addEventListener('click', () => { servicioFiltro = b.dataset.sv; vistaPanel(); }));
   document.getElementById('aplicar').addEventListener('click', () => {
     desde = document.getElementById('desde').value;
     hasta = document.getElementById('hasta').value;
@@ -1806,28 +1940,88 @@ async function vistaPanel(){
   document.getElementById('limpiar')?.addEventListener('click', () => {
     desde = ''; hasta = ''; vistaPanel();
   });
+  const cajaBusca = document.getElementById('busca');
+  cajaBusca?.addEventListener('input', () => { busca = cajaBusca.value; pintarLista(); });
 
-  let q = sb.from('boletas').select('*').order('numero',{ascending:false}).limit(300);
-  if (filtro !== 'todas') q = q.eq('estado', filtro);
-  if (perfil.rol === 'recepcion' && perfil.hospedaje) q = q.eq('hospedaje', perfil.hospedaje);
-  if (perfil.rol === 'lavanderia' && perfil.ruc) q = q.eq('ruc', perfil.ruc);
-  if (perfil.rol === 'lavanderia' && filtro === 'todas') q = q.neq('estado','registrada');
-  if (desde) q = q.gte('fecha', desde);
-  if (hasta) q = q.lte('fecha', hasta);
+  // --- titulo de la etapa ---
+  const rotulo = soloDemoradas ? 'Boletas demoradas'
+               : (fs.find(x => x[0] === filtro) || [, 'Boletas'])[1];
+  document.getElementById('pnl-tit').textContent = rotulo;
+  document.getElementById('pnl-exp').textContent = soloDemoradas
+    ? 'Más de 7 días registradas y todavía sin cerrar. La más antigua va primero.'
+    : (EXPLICA[filtro] || '') + (sv ? ' · Solo ' + sv.nombre + '.' : '');
+
+  // --- cuentas por etapa, en paralelo ---
+  Promise.all(fs.map(([v]) =>
+    porEtapa(base('id', { count: 'exact', head: true }), v)
+      .then(r => [v, r.count ?? 0]).catch(() => [v, null])
+  )).then(pares => pares.forEach(([v, n]) => {
+    const e = app.querySelector(`[data-cuenta="${v}"]`);
+    if (e) e.textContent = n === null ? '·' : n;
+  }));
+
+  // --- aviso de demoradas ---
+  const limite = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  base('id', { count: 'exact', head: true })
+    .neq('estado', 'recibida').neq('estado', 'anulada').lt('fecha', limite)
+    .then(({ count }) => {
+      const z = document.getElementById('zona-tarde');
+      if (!z || !count) return;
+      z.innerHTML = `<div class="lat-alerta">
+        <b>${count} ${count === 1 ? 'boleta demorada' : 'boletas demoradas'}</b>
+        Llevan más de 7 días sin cerrarse. Conviene revisarlas antes de que se pierda una bolsa.
+        <button id="verTarde">${soloDemoradas ? 'Ver todas' : 'Ver demoradas'}</button></div>`;
+      document.getElementById('verTarde').addEventListener('click', () => {
+        soloDemoradas = !soloDemoradas; vistaPanel();
+      });
+    }).catch(() => {});
+
+  // --- la lista ---
+  let q = base('*').order('numero', { ascending: false }).limit(300);
+  if (soloDemoradas) {
+    q = q.neq('estado', 'recibida').neq('estado', 'anulada').lt('fecha', limite)
+         .order('fecha', { ascending: true });
+  } else {
+    q = porEtapa(q, filtro);
+  }
   const { data, error } = await q;
   boletas = data || [];
 
   const c = document.getElementById('cargando');
-  if (error) { c.outerHTML = `<p class="aviso">No se pudo consultar: ${esc(error.message)}</p>`; return; }
-  if (!boletas.length) {
-    c.outerHTML = `<p class="marco" style="margin-top:32px;color:var(--texto)">
-      No hay boletas en esta vista. ${perfil.rol === 'recepcion'
-        ? 'Aparecerán aquí en cuanto el personal del hotel registre su ropa.'
-        : perfil.rol === 'ssgg' ? 'Prueba quitando el filtro de fechas.'
-        : 'Aparecerán en cuanto recepción dé el visto bueno.'}</p>`;
+  if (!c) return;
+  if (error) {
+    c.outerHTML = `<p class="aviso">No se pudo consultar: ${esc(error.message)}</p>`;
     return;
   }
+  c.outerHTML = `<ul class="lista" id="lista"></ul>`;
+  pintarLista();
+}
 
+const EXPLICA = {
+  registrada: 'El personal ya registró su ropa y espera el visto bueno de recepción.',
+  verificada: 'Verificadas en recepción, listas para que lavandería las recoja.',
+  recogida:   'Recogidas por lavandería y en proceso de lavado.',
+  entregada:  'Lavandería ya las dejó en el hotel; falta que el trabajador las reciba.',
+  recibida:   'Cerradas: el trabajador recibió su ropa limpia.',
+  anulada:    'Boletas anuladas.',
+  todas:      'Todas las boletas de tu ámbito.'
+};
+
+const diasDesde = f => {
+  const d = Math.floor((Date.now() - new Date(f + 'T00:00:00').getTime()) / 864e5);
+  return isNaN(d) ? 0 : d;
+};
+
+function pintarLista(){
+  const ul = document.getElementById('lista');
+  if (!ul) return;
+
+  const t = busca.trim().toLowerCase();
+  const vistos = !t ? boletas : boletas.filter(b =>
+    [b.nombres, b.dni, numBoleta(b), b.hospedaje, b.habitacion]
+      .some(x => String(x ?? '').toLowerCase().includes(t)));
+
+  // los botones de descarga siguen el conjunto cargado, no el buscador
   const cerradas = boletas.filter(x => x.estado === 'recibida');
   const zona = document.getElementById('zona-zip');
   if (zona) {
@@ -1838,22 +2032,37 @@ async function vistaPanel(){
       <button class="btn2" id="excel">Reporte en Excel (${boletas.length})</button>`;
     document.getElementById('unido')?.addEventListener('click', () => descargarUnido(cerradas));
     document.getElementById('zip')?.addEventListener('click', () => descargarZIP(cerradas));
-    document.getElementById('excel').addEventListener('click', () => exportarExcel(boletas));
+    document.getElementById('excel')?.addEventListener('click', () => exportarExcel(boletas));
   }
 
-  c.outerHTML = `<ul class="lista">${boletas.map(b => `
+  if (!vistos.length) {
+    ul.outerHTML = `<p class="marco" id="lista" style="margin-top:28px;color:var(--texto)">${
+      t ? 'Ninguna boleta coincide con «' + esc(busca) + '».'
+        : perfil.rol === 'recepcion'
+          ? 'No hay boletas en esta vista. Aparecerán en cuanto el personal del hotel registre su ropa.'
+          : perfil.rol === 'ssgg'
+            ? 'No hay boletas en esta vista. Prueba quitando el filtro de fechas.'
+            : 'No hay boletas en esta vista. Aparecerán en cuanto recepción dé el visto bueno.'}</p>`;
+    return;
+  }
+
+  ul.outerHTML = `<ul class="lista" id="lista">${vistos.map(b => {
+    const d = diasDesde(b.fecha);
+    const tarde = d > 7 && b.estado !== 'recibida' && b.estado !== 'anulada';
+    return `
     <li><button class="tarjeta" data-id="${b.id}">
       <div class="lin1">
         <span class="numero mono" style="font-size:19px">Nº ${numBoleta(b)}</span>
         <span class="estado ${claseEstado(b.estado)}">${textoEstado(b.estado)}</span>
       </div>
-      <p style="font-weight:600;margin:8px 0 0">${esc(b.nombres)}</p>
+      <p style="font-weight:600;margin:8px 0 0">${esc(b.nombres)}${
+        tarde ? `<span class="etq-tarde">${d} días · demorada</span>` : ''}</p>
       <p style="color:var(--texto);font-size:15px;margin:2px 0 0">${esc(b.hospedaje)}${
-        b.habitacion?` — Hab. ${esc(b.habitacion)}`:''} · ${fecha(b.fecha)} · ${b.total_prendas} prendas</p>
+        b.habitacion ? ` — Hab. ${esc(b.habitacion)}` : ''} · ${fecha(b.fecha)} · ${b.total_prendas} prendas</p>
       ${b.servicio ? `<p style="font-size:14px;margin:4px 0 0;color:${
         servicioDe(b.servicio)?.color || 'var(--texto)'};font-weight:700">${
         esc(servicioNombre(b.servicio))}</p>` : ''}
-    </button></li>`).join('')}</ul>`;
+    </button></li>`; }).join('')}</ul>`;
 
   app.querySelectorAll('[data-id]').forEach(el =>
     el.addEventListener('click', () => {
